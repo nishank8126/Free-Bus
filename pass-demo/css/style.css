@@ -1,0 +1,379 @@
+/* =========================================================================
+   Bookings → Passes → Active → Your Bus Pass → Validate
+   Replicated from the real-app screenshots in pass.pdf
+   ========================================================================= */
+:root{
+  --darkBlue:#0e2d39;
+  --lightBlue:#11bbc3;
+  --cyan:#12c2cf;
+  --pageBg:#ffffff;
+  --ink:#111418;            /* near-black body text */
+  --sub:#8a8f98;            /* grey labels */
+  --line:#eceff1;
+  --gray:#e3e3e3;
+  --gray09:#f5f5f5;
+  --greenPassText:#16a34a;
+  --lightGreenPassBg:#dcfce7;
+  --greenPassValidatedBg:#e8f1d7;
+  --cancelRed:#950f22;
+  --red600:#de1135;
+  --font:"Mazzard M Medium","Mazzard H Medium",-apple-system,BlinkMacSystemFont,
+         "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{background:#3a4a52; font-family:var(--font); color:var(--ink); display:flex; justify-content:center; min-height:100vh}
+
+.screen{
+  display:none; width:100%; max-width:412px; margin:0 auto; min-height:100vh;
+  background:var(--pageBg); flex-direction:column; position:relative;
+}
+.screen.active{display:flex}
+.screen-dark{background:#0c1418}
+
+/* ---------------- white toolbar ---------------- */
+.toolbar{
+  background:var(--colorWhite,#fff); color:var(--ink);
+  height:56px; display:flex; align-items:center; padding:0 16px; gap:14px;
+  position:sticky; top:0; z-index:5; border-bottom:1px solid #f2f2f2;
+}
+.toolbar-title{font-size:19px; font-weight:600; flex:1; letter-spacing:.2px}
+/* exact APK ic_back_nav arrow (17x17, 1.5px stroke) - dark on white toolbar, white on dark header */
+.tb-back img,.sc-back img{width:17px; height:17px; display:block}
+.tb-back,.sc-back{
+  background:none; border:0; color:inherit; font-size:0; cursor:pointer;
+  padding:4px; line-height:1; flex:0 0 auto; display:flex; align-items:center; justify-content:center;
+}
+.tb-support{background:none; border:0; color:inherit; font-size:15px; cursor:pointer; font-family:var(--font)}
+/* dark header for PassDetailsActivity (APK layoutHeader = colorPrimary = darkBlue #0E2D39) */
+.toolbar-dark{
+  background:#0e2d39 !important; color:#fff !important;
+  border-bottom:1px solid rgba(255,255,255,.08) !important;
+}
+.toolbar-dark .toolbar-title{color:#fff; font-weight:600}
+.toolbar-dark .tb-support{color:#11bbc3}
+
+/* ---------------- main tabs (plain text, cyan indicator) ---------------- */
+.maintabs{background:#fff; display:flex; position:relative; border-bottom:1px solid #f0f0f0}
+.maintab{
+  flex:1; background:none; border:0; padding:16px 0 14px; cursor:pointer;
+  font-family:var(--font); font-size:17px; font-weight:600; color:#5b6068;
+}
+.maintab.active{color:var(--cyan)}
+.maintab-indicator{
+  position:absolute; bottom:0; height:3px; width:50%; background:var(--cyan);
+  border-radius:2px 2px 0 0; transition:left .22s ease;
+}
+
+/* ---------------- sub tabs (plain text) ---------------- */
+.subtabs-wrap{background:#fff; padding:14px 20px 4px}
+.subtabs{display:flex; gap:34px}
+.subtab{
+  border:0; background:none; padding:6px 0 8px; cursor:pointer; position:relative;
+  font-family:var(--font); font-size:16px; font-weight:600; color:#5b6068;
+}
+.subtab.active{color:var(--cyan)}
+.subtab.active::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:3px;
+  background:var(--cyan); border-radius:2px;
+}
+
+/* ---------------- pass list ---------------- */
+.list{padding:18px 14px 0; display:flex; flex-direction:column; gap:16px}
+.card-item{
+  border-radius:16px; overflow:hidden; cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.14);
+}
+/* item_pass_history_new · containerView — column layout, chevron floats right */
+.item-inner{
+  position:relative;
+  background:linear-gradient(90deg,#06222d 0%, #0a3844 40%, #1099a8 74%, #18c4d0 100%);
+  padding:22px 22px 24px; color:#fff; display:flex; flex-direction:column; align-items:stretch;
+}
+.chip-row{display:flex; gap:10px; align-items:center; justify-content:space-between}
+.chips-left{display:flex; gap:8px}
+/* list card chips: shape_white_rounded_opacity = #32ffffff (white 20%), 8dp radius, sp_12 */
+.chip-top{
+  background:rgba(255,255,255,.196); color:#fff; border-radius:8px;
+  font-size:12px; font-weight:600; padding:5px 12px;
+}
+.chip-top.chip-type{background:rgba(255,255,255,.196); color:#fff}
+.item-fare{font-size:25px; font-weight:700; white-space:nowrap; letter-spacing:.2px}
+.item-name{
+  font-size:22.5px; font-weight:600; line-height:1.25; margin:16px 0 20px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.2px;
+}
+.item-valid-lbl{font-size:14.5px; font-weight:700; margin-bottom:4px; padding-right:60px}
+.item-valid{font-size:14.5px; color:#eafafc; padding-right:60px}
+.item-valid .cancelled{color:#ffb3be}
+.btn-viewpass{
+  position:absolute; right:20px; bottom:24px;
+  width:38px; height:38px; border-radius:50%; border:0;
+  background:rgba(255,255,255,.25); color:#fff; font-size:20px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; line-height:1;
+}
+.item-foot{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:12px 16px; font-size:14px; color:var(--sub); background:#fff;
+}
+.item-foot .renew{color:var(--cyan); font-weight:600; cursor:pointer; text-decoration:underline}
+.item-foot .cancelled{color:var(--red600)}
+
+/* no-data + trips */
+.no-data,.trips-empty{text-align:center; padding:44px 24px; color:var(--sub)}
+.no-data-illustration{font-size:46px; margin-bottom:10px}
+.no-data p,.trips-empty p{font-size:15px; margin:0}
+.trips-empty{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-bottom:80px}
+
+/* ---------------- Looking for pass purchase? ---------------- */
+.booknew-wrap{padding:26px 16px 30px; text-align:center}
+.looking-for{font-size:16px; color:var(--ink); margin:0 0 16px}
+.btn-booknew{
+  width:100%; background:var(--cyan); color:#fff; border:0; border-radius:12px;
+  padding:18px 0; font-size:18px; font-weight:600; cursor:pointer; font-family:var(--font);
+  box-shadow:0 6px 16px rgba(18,194,207,.32);
+}
+.btn-booknew:active{filter:brightness(.94)}
+/* exact APK vector ic_side_nav_tickets (21×21) as inline <img> */
+img.pass-icon{width:21px; height:21px; vertical-align:-4px; margin-right:8px}
+
+.booked-nav{
+  margin:0 16px 24px; background:#eefafb; border-radius:14px; padding:16px;
+  display:flex; align-items:center; gap:12px;
+}
+.booked-nav-left{flex:1; text-align:left}
+.booked-nav-title{font-size:15px; font-weight:600}
+.booked-nav-link{background:none; border:0; color:var(--cyan); font-size:14px; padding:6px 0 0; cursor:pointer; text-decoration:underline; font-family:var(--font)}
+.booked-nav-go{width:38px; height:38px; border-radius:50%; border:0; background:var(--cyan); color:#fff; font-size:17px; cursor:pointer}
+
+/* ---------------- generic page/card ---------------- */
+.page{padding:16px 16px 34px; display:flex; flex-direction:column; gap:14px}
+.card{background:#fff; border:1px solid #f0f0f0; border-radius:14px; padding:18px; box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.card-title-sm{font-size:17px; font-weight:700; margin-bottom:14px}
+.note{font-size:12.5px; color:var(--sub); margin:10px 0 0; display:block}
+.fl{display:flex; flex-direction:column; gap:7px; font-size:14px; color:var(--sub); margin-bottom:14px}
+.fl input,.fl select{border:1px solid var(--gray); border-radius:10px; padding:13px 12px; font-size:16px; font-family:var(--font); color:var(--ink); background:#fff; width:100%}
+.btn-primary{background:var(--cyan); color:#fff; border:0; border-radius:10px; padding:15px 18px; font-size:16px; font-weight:600; cursor:pointer; font-family:var(--font)}
+.btn-primary:disabled{opacity:.4; cursor:not-allowed}
+.btn-block{width:100%; margin-top:12px}
+.btn-outline{width:100%; background:#fff; color:var(--ink); border:1px solid var(--gray); border-radius:10px; padding:14px 0; font-size:15px; font-weight:600; cursor:pointer; font-family:var(--font)}
+
+.plan-list{display:flex; flex-direction:column; gap:10px}
+.plan{border:1px solid var(--gray); border-radius:12px; padding:14px; display:flex; align-items:center; gap:12px; cursor:pointer}
+.plan.sel{border-color:var(--cyan); background:#f2fdfe}
+.plan-radio{width:18px; height:18px; border-radius:50%; border:2px solid #c9ced6; flex:0 0 auto}
+.plan.sel .plan-radio{border-color:var(--cyan); background:radial-gradient(var(--cyan) 45%, #fff 50%)}
+.plan-main{flex:1}
+.plan-name{font-size:16px; font-weight:600; display:block}
+.plan-sub{font-size:13px; color:var(--sub); margin-top:3px; display:block}
+.plan-fare{font-size:17px; font-weight:700}
+
+/* ---------------- Your Bus Pass ---------------- */
+/* Your Bus Pass — cvPassHeader: white card, 8dp radius, 2dp elevation */
+.pass-card{background:#fff; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,.08); padding:16px 16px 12px}
+.pass-head{display:flex; gap:12px; align-items:flex-start}
+/* real BMTC emblem (ic_logo_bmtc_high_res.png from the APK) */
+.pass-logo{
+  width:56px; height:56px; border-radius:50%; flex:0 0 auto; overflow:hidden;
+  background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.16);
+}
+.pass-logo img{width:100%; height:100%; display:block; object-fit:cover}
+.pass-head-right{flex:1; min-width:0}
+.pass-name{font-size:16px; font-weight:600; color:var(--ink); line-height:1.2; margin-bottom:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.2px}
+/* tvPassType / tvPassCategory: shape_rounded_dp4 (4dp) with 14sp side /
+   4dp vertical padding — green box (#DCFCE7 tint, #16A34A text) for the pass
+   type, grey box (#E3E3E3 tint, black text) for the category */
+.chips{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.chip{
+  font-size:14px; font-weight:500; border-radius:4px;
+  padding:4px 12px; display:inline-block; line-height:1.3;
+}
+.chip-green{color:var(--greenPassText); background:#dcfce7}
+.chip-dark{color:#000; background:#e3e3e3}
+
+.passid-row{display:flex; align-items:center; gap:10px; margin:16px 0 2px}
+.passid-label{font-size:14px; color:#757575; font-weight:400}
+.passid-value{font-size:14px; font-weight:600; color:#0e2d39; letter-spacing:.1px}
+
+.btn-validate-pass{
+  width:100%; background:var(--cyan); color:#fff; border:0; border-radius:12px;
+  padding:18px 0; font-size:16px; font-weight:600; cursor:pointer; margin:16px 0 10px;
+  font-family:var(--font); box-shadow:0 6px 16px rgba(18,194,207,.30);
+}
+.btn-validate-pass:active{filter:brightness(.94)}
+.how-link{display:flex; align-items:center; gap:8px; color:var(--cyan); font-size:14px; cursor:pointer; justify-content:center; margin-bottom:4px}
+.info-dot{
+  width:20px; height:20px; border-radius:50%; border:1.6px solid var(--cyan); color:var(--cyan);
+  display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-style:italic; font-weight:700;
+}
+.how-steps{background:#eefafb; border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--ink); margin-top:10px}
+.how-steps p{margin:0 0 8px} .how-steps p:last-child{margin:0}
+
+/* Booking Details */
+/* Booking Details — cvPassDetails: white card on #ECECEC page */
+#screen-details{background:#ececec}
+.details-card{background:#fff; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,.08); padding:8px 14px 10px}
+.details-title{font-size:18px; font-weight:700; margin:12px 0 4px}
+.bd-grid{display:flex; gap:12px; align-items:flex-start}
+.bd-fields{flex:1; min-width:0}
+.bd-photo{
+  width:96px; height:96px; border-radius:50%; flex:0 0 auto; margin-top:4px;
+  background:#dfe6ec center/cover no-repeat; box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+.bd-row{display:flex; flex-direction:column; gap:1px; padding:5px 0}
+/* PassPreviewLabel style: 14sp, #757575, single line */
+.bd-row .lbl{font-size:14px; color:#757575; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bd-row .val{font-size:16px; color:var(--ink); font-weight:400; display:block}
+/* valid-till + fare row: 2-col grid, label row and value row share baselines */
+.bd-row-fare{
+  display:grid; grid-template-columns:1fr auto; align-items:baseline;
+  column-gap:12px; row-gap:0; padding-bottom:0;
+}
+.bd-row-fare .lbl{grid-column:1; grid-row:1; text-align:left}
+.bd-row-fare .fare-label{grid-column:2; grid-row:1; text-align:right}
+.bd-row-fare .val{grid-column:1; grid-row:2}
+.bd-row-fare .fare{grid-column:2; grid-row:2; text-align:right}
+.fare-label{font-size:14px; color:#757575; text-decoration:underline; display:block; margin:0}
+.fare{font-size:24px; font-weight:600; color:var(--ink); white-space:nowrap}
+
+.btn-receipt{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  margin:12px auto 2px; background:#fff; color:var(--cyan); border:1.6px solid var(--cyan);
+  border-radius:10px; padding:12px 22px; font-size:16px; font-weight:600; cursor:pointer; font-family:var(--font);
+}
+.mail-ico{font-size:19px}
+/* getReceipt success: green-bordered button, "Sent mail to <email>" */
+.btn-receipt.sent{border-color:#4caf50; color:#16a34a; background:#f2fbf4}
+.btn-receipt.sent b{font-weight:700}
+.btn-receipt:disabled{opacity:.7; cursor:progress}
+
+/* Last Validated — containerTextValidated with bg_pass_details_validation
+   (#E8F1D7, 8dp corners, 8/12 padding) */
+.validated-card{background:#e8f1d7; border-radius:8px; padding:10px 12px}
+.validated-card .val{font-weight:500; font-size:15px}
+
+/* QR */
+.qr-block{background:#fff; display:none; flex-direction:column; align-items:center; gap:10px; padding:16px 0 14px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.qr-block.show{display:flex}
+.notstarted-note{font-size:14px; color:#8a8f98; text-align:center; padding:4px 10px 10px}
+.notstarted-note b{color:var(--ink)}
+.qr-frame{position:relative; background:#fff; padding:8px; border-radius:10px; box-shadow:0 1px 6px rgba(0,0,0,.08)}
+#qrCanvas{display:block; width:300px; height:300px; image-rendering:pixelated}
+/* real BMTC emblem centred in the QR, as the app merges busClientLogoBmp */
+.qr-logo{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:46px; height:46px; border-radius:50%; background:#fff; overflow:hidden;
+  box-shadow:0 0 0 4px #fff, 0 1px 4px rgba(0,0,0,.18); z-index:3;
+}
+.qr-logo img{width:100%; height:100%; display:block; object-fit:cover}
+.qr-caption{font-size:12.5px; color:var(--sub); text-align:center}
+
+/* termsBinding: white card */
+.tc-row{background:#fff; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,.08); padding:18px 16px; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; cursor:pointer}
+
+/* ---------------- validate screen ---------------- */
+.scanner{position:relative; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#0c1418; overflow:hidden; min-height:52vh}
+#video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.reticle{position:relative; width:210px; height:210px; z-index:2}
+.corner{position:absolute; width:34px; height:34px; border:4px solid var(--cyan)}
+.corner.tl{left:0; top:0; border-right:0; border-bottom:0; border-radius:6px 0 0 0}
+.corner.tr{right:0; top:0; border-left:0; border-bottom:0; border-radius:0 6px 0 0}
+.corner.bl{left:0; bottom:0; border-right:0; border-top:0; border-radius:0 0 0 6px}
+.corner.br{right:0; bottom:0; border-left:0; border-top:0; border-radius:0 0 6px 0}
+.scan-line{position:absolute; left:8px; right:8px; top:14px; height:2px; background:var(--cyan); box-shadow:0 0 12px var(--cyan); z-index:2; animation:scan 2.2s ease-in-out infinite}
+@keyframes scan{0%,100%{top:14px}50%{top:192px}}
+.note-banner{
+  position:absolute; top:26px; left:26px; right:26px; z-index:3;
+  background:#eff4fe; border:1px solid #e2e9f6; border-radius:14px;
+  padding:14px 16px; display:flex; align-items:center; gap:14px;
+  font-size:14px; color:#175bcc; font-weight:600; box-shadow:0 2px 10px rgba(23,92,204,.08);
+}
+.note-banner img{width:26px; height:26px; flex:0 0 auto; display:block}
+
+.zoom-row{position:absolute; bottom:24px; left:0; right:0; z-index:3; display:flex; justify-content:center; align-items:center; gap:14px}
+.zoom-pill{display:flex; align-items:center; gap:8px; background:#212121; border-radius:40px; padding:8px 16px; height:45px}
+.zoom-glass{width:18px; height:18px; display:block; opacity:.9}
+.zoom-track{width:70px; height:6px; background:#333; border-radius:3px; position:relative}
+.zoom-dot{position:absolute; top:-3px; left:4px; width:12px; height:12px; background:#fff; border-radius:50%; box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.torch-btn{width:50px; height:50px; border-radius:50%; border:0; background:#212121; color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.torch-btn img{width:22px; height:22px; display:block}
+
+.sheet{background:#fff; border-radius:20px 20px 0 0; padding:10px 20px 22px; box-shadow:0 -4px 16px rgba(0,0,0,.25)}
+.sheet-grab{width:42px; height:4px; border-radius:2px; background:var(--gray); margin:0 auto 12px}
+
+.sheet-title{font-size:18px; font-weight:700; color:#0e2d39; margin-top:30px; text-align:left; padding-left:4px}
+.bus-prefix{
+  width:calc(100% - 100px); margin:0 50px; border:1px solid #9e9e9e; border-radius:16px;
+  padding:14px 16px; font-size:15px; font-family:var(--font); color:#757575; background:#fff; height:54px;
+}
+.pins{display:flex; justify-content:center; gap:18px; margin-top:32px}
+.pin{width:50px; height:50px; border:0; border-radius:8px; text-align:center; font-size:22px; font-weight:700; font-family:var(--font); color:var(--ink); background:#e0e0e0; transition:background .15s}
+.pin:focus{outline:2px solid var(--cyan); border-color:transparent}
+.sheet-error{color:var(--red600); font-size:13px; margin-top:10px; text-align:center}
+.sheet-actions{display:flex; gap:12px; margin-top:16px; align-items:stretch}
+.sheet-scan{width:auto; flex:1}
+.sheet-actions .btn-primary{flex:1}
+
+/* ---------------- popup ---------------- */
+.popup-backdrop{position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:50; display:flex; align-items:center; justify-content:center; padding:20px}
+.popup{background:#fff; border-radius:16px; width:100%; max-width:340px; padding:26px 22px 20px; text-align:center; animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.92); opacity:0}to{transform:scale(1); opacity:1}}
+.anim,.anim-error{width:170px; height:170px; margin:0 auto}
+.anim-error{display:flex; align-items:center; justify-content:center; font-size:70px}
+.popup-title{font-size:19px; font-weight:700; margin:6px 0 14px}
+.popup-msg{font-size:14px; color:var(--sub); margin:-8px 0 16px}
+.popup-rows{text-align:left; margin-bottom:18px}
+/* rows as in popup_pass_validation_success.xml: label left, value right-aligned (14sp) */
+.prow{display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:3px 0; font-size:14px}
+.prow span{color:var(--sub); flex:0 0 auto}
+.prow b{color:var(--ink); font-weight:600; text-align:right; min-width:0}
+/* viewDivider — 1dp divider4D0E2D39 above the fare row */
+.prow-fare{border-top:1px solid rgba(14,45,57,.3); margin-top:6px; padding-top:10px; font-size:18px}
+.prow-fare span{color:var(--darkBlue); font-size:18px}
+.prow-fare b{font-size:18px}
+.popup-btn{width:100%; padding:17px 0}
+
+@media (max-width:420px){ .screen{max-width:100%} }
+
+/* ---------------- Pass Settings ---------------- */
+.tb-settings{
+  background:none; border:0; color:var(--ink); font-size:15px; cursor:pointer;
+  font-family:var(--font); display:flex; align-items:center; gap:5px;
+}
+.tb-settings span{font-size:14px}
+.set-select{
+  width:100%; border:1px solid var(--gray); border-radius:10px;
+  padding:13px 12px; font-size:16px; font-family:var(--font); color:var(--ink); background:#fff;
+}
+.photo-row{display:flex; gap:16px; align-items:center}
+.photo-preview{
+  width:96px; height:96px; border-radius:50%; flex:0 0 auto; background:#e6ebf0 center/cover no-repeat;
+  box-shadow:0 2px 8px rgba(0,0,0,.12); display:flex; align-items:center; justify-content:center;
+  color:#9aa4ae; font-size:30px;
+}
+.photo-actions{flex:1; display:flex; flex-direction:column; gap:10px}
+.photo-actions input[type=file]{font-size:13px; font-family:var(--font); color:var(--sub)}
+.btn-small{padding:10px 0; font-size:14px}
+.seg{display:flex; gap:8px; flex-wrap:wrap}
+.seg-btn{
+  border:1px solid var(--gray); background:#fff; border-radius:8px; padding:10px 16px;
+  font-size:14px; font-family:var(--font); color:var(--ink); cursor:pointer;
+}
+.seg-btn.on{background:var(--cyan); border-color:var(--cyan); color:#fff; font-weight:600}
+.fl input:focus,.set-select:focus,.seg-btn:focus{outline:none; border-color:var(--cyan)}
+
+/* ---------------- Insights / hidden backend ---------------- */
+.ins-row{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; font-size:13px; color:var(--sub)}
+.ins-row code{background:#f2f4f6; border-radius:6px; padding:4px 8px; font-size:12px; color:var(--ink)}
+.ins-endpoints{display:flex; flex-direction:column; gap:8px; margin:10px 0 14px}
+.ins-ep{font-size:13px; color:var(--ink); background:#f7fafb; border-radius:8px; padding:9px 11px; line-height:1.45}
+.ins-ep b{color:var(--cyan); font-size:11px; letter-spacing:.5px}
+.ins-ro{font-size:10.5px; color:#16a34a; background:#e8f7ee; border-radius:5px; padding:2px 6px; margin-left:6px; font-weight:700}
+.ins-note{display:block; color:var(--sub); font-size:12px; margin-top:2px}
+.ins-never{background:#fdf3f4; color:var(--cancelRed)}
+.ins-json{
+  margin:10px 0 0; padding:12px; background:#0e1a1f; color:#9fe8ef; border-radius:10px;
+  font-size:11.5px; line-height:1.5; max-height:280px; overflow:auto; white-space:pre; font-family:ui-monospace,Menlo,Consolas,monospace;
+}
+.photo-actions .btn-small{margin-top:2px}

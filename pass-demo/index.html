@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Cache-Control" content="no-cache" />
+<title>Bookings — BMTC Passes (Tummoc replica)</title>
+<link rel="stylesheet" href="css/style.css?v=9" />
+</head>
+<body>
+
+<!-- ================= SCREEN 1 · BOOKINGS (BMTCPassesTicketsActivity) ================= -->
+<div class="screen active" id="screen-bookings">
+  <!-- white toolbar (as in the live app) -->
+  <header class="toolbar">
+    <button class="tb-back" id="bookToolbarBack"><img src="assets/ic_back_nav.svg" alt="Back" /></button>
+    <span class="toolbar-title">Bookings</span>
+    <button class="tb-settings" id="btnSettings" title="Pass settings">⚙ <span>Settings</span></button>
+  </header>
+
+  <nav class="maintabs">
+    <button class="maintab active" data-maintab="passes">Passes</button>
+    <button class="maintab" data-maintab="trips">Trips/Tickets</button>
+    <span class="maintab-indicator" id="mainIndicator"></span>
+  </nav>
+
+  <div class="subtabs-wrap" id="subtabs">
+    <div class="subtabs">
+      <button class="subtab active" data-subtab="active">Active</button>
+      <button class="subtab" data-subtab="expired">Expired</button>
+    </div>
+  </div>
+
+  <div class="list" id="passList"></div>
+
+  <div class="no-data" id="noData" hidden>
+    <div class="no-data-illustration">🎫</div>
+    <p id="noDataText">No passes found.</p>
+  </div>
+
+  <!-- Looking for pass purchase? + Book a new pass -->
+  <div class="booknew-wrap">
+    <p class="looking-for">Looking for pass purchase?</p>
+    <button class="btn-booknew" id="btnBookNewPass">
+      <img class="pass-icon" src="assets/ic_ticket.svg" alt="" /> Book a new pass
+    </button>
+  </div>
+
+  <div class="booked-nav" id="bookedNav" hidden>
+    <div class="booked-nav-left">
+      <div class="booked-nav-title">Booked a pass already?</div>
+      <button class="booked-nav-link" id="btnGoToBooked">Go to booked passes</button>
+    </div>
+    <button class="booked-nav-go" id="btnBookedGoIcon">→</button>
+  </div>
+
+  <div class="trips-empty" id="tripsPane" hidden>
+    <div class="no-data-illustration">🚌</div>
+    <p>No trips or tickets yet.</p>
+  </div>
+</div>
+
+<!-- ============ SCREEN 1b · BOOK A NEW PASS (generates Pass ID) ============ -->
+<div class="screen" id="screen-book">
+  <header class="toolbar">
+    <button class="tb-back" id="bookBack"><img src="assets/ic_back_nav.svg" alt="Back" /></button>
+    <span class="toolbar-title">Book a new pass</span>
+  </header>
+  <div class="page">
+    <div class="card">
+      <div class="card-title-sm">Passenger details</div>
+      <label class="fl">Passenger name
+        <input id="bkName" type="text" placeholder="Nishan K" value="Nishan K" /></label>
+      <label class="fl">Identification type
+        <select id="bkIdType">
+          <option>Aadhar Card</option><option>Driving Licence</option><option>PAN Card</option><option>Voter ID</option>
+        </select></label>
+      <label class="fl">Identification number (Last 4 digits)
+        <input id="bkIdNo" type="text" maxlength="4" inputmode="numeric" placeholder="9470" value="9470" /></label>
+      <label class="fl">Upload photo (selfie)
+        <input id="bkPhoto" type="file" accept="image/*" />
+        <span class="note">Shown on the pass, like the app's passenger photo.</span></label>
+    </div>
+
+    <div class="card">
+      <div class="card-title-sm">Select pass plan</div>
+      <div class="plan-list" id="planList"></div>
+      <p class="note">Fares are the sample catalogue. The app always shows the server's
+        <code>total_fare</code> from <code>pass/getPassPlan</code> — never a hardcoded price.</p>
+      <button class="btn-primary btn-block" id="btnConfirmBooking">Confirm &amp; generate Pass ID</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SCREEN 2 · YOUR BUS PASS (PassDetailsActivity) ================= -->
+<div class="screen" id="screen-details">
+  <!-- PassDetailsActivity · layoutHeader = @color/colorPrimary (darkBlue), title white, Support lightBlue -->
+  <header class="toolbar toolbar-dark">
+    <button class="tb-back" id="detBack"><img src="assets/ic_back_nav_white.svg" alt="Back" /></button>
+    <span class="toolbar-title">Your Bus Pass</span>
+    <button class="tb-support">Support</button>
+  </header>
+
+  <div class="page">
+    <!-- pass header -->
+    <div class="pass-card">
+      <div class="pass-head">
+        <div class="pass-logo" id="passLogo"><img src="assets/bmtc_logo.png" alt="BMTC" /></div>
+        <div class="pass-head-right">
+          <div class="pass-name" id="dPassName">—</div>
+          <div class="chips">
+            <span class="chip chip-green" id="dPassType">—</span>
+            <span class="chip chip-dark" id="dPassCategory">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="passid-row">
+        <span class="passid-label">Pass ID:</span>
+        <span class="passid-value" id="dPassId">—</span>
+      </div>
+
+      <!-- containerSelfValidate: hidden until the pass start date (checkPassStartDateAndShowQR) -->
+      <div class="containerSelfValidate" id="containerSelfValidate">
+        <button class="btn-validate-pass" id="btnScanQr">Validate Pass</button>
+        <a class="how-link" id="btnHowTo"><span class="info-dot">i</span> How to Validate Your Pass?</a>
+      </div>
+      <div class="notstarted-note" id="notStartedNote" hidden>
+        This pass is valid from <b id="notStartedFrom">—</b>. Validation opens on that date.
+      </div>
+      <div class="how-steps" id="howSteps" hidden>
+        <p>1. Tap <b>Validate Pass</b> and scan the QR code printed inside the bus, or enter the
+           bus registration number (e.g. <b>KA57F2377</b>).</p>
+        <p>2. The bus number is checked against the authenticated BMTC fleet before the pass
+           is marked validated.</p>
+      </div>
+    </div>
+
+    <!-- Booking Details -->
+    <div class="details-card">
+      <div class="details-title">Booking Details</div>
+
+      <div class="bd-grid">
+        <div class="bd-fields">
+          <div class="bd-row"><span class="lbl">Passenger name</span><span class="val" id="dName">—</span></div>
+          <div class="bd-row"><span class="lbl">Identification type</span><span class="val" id="dIdType">—</span></div>
+          <div class="bd-row"><span class="lbl">Identification number (Last 4 digits)</span><span class="val" id="dIdNo">—</span></div>
+        </div>
+        <div class="bd-photo" id="dPhoto" hidden></div>
+      </div>
+
+      <div class="bd-row"><span class="lbl">Pass purchase date</span><span class="val" id="dPurchase">—</span></div>
+      <div class="bd-row"><span class="lbl">Pass valid from</span><span class="val" id="dFrom">—</span></div>
+
+      <div class="bd-row bd-row-fare">
+        <span class="lbl">Pass valid till</span>
+        <span class="fare-label">Pass fare</span>
+        <span class="val" id="dTill">—</span>
+        <span class="fare" id="dFare">—</span>
+      </div>
+
+      <button class="btn-receipt" id="btnReceipt"><span class="mail-ico">✉</span> Generate mail receipt</button>
+    </div>
+
+    <!-- Last Validated (from is_validated in the server response) -->
+    <div class="validated-card" id="containerLastValidated" hidden>
+      <div class="bd-row"><span class="lbl">Last Validated</span><span class="val" id="vTime">—</span></div>
+      <div class="bd-row"><span class="lbl">Bus Number</span><span class="val" id="vBusNumber">—</span></div>
+      <div class="bd-row"><span class="lbl">Validated By</span><span class="val" id="vBy">Self</span></div>
+    </div>
+
+    <!-- QR block -->
+    <div class="qr-block" id="qrBlock">
+      <div class="qr-frame">
+        <canvas id="qrCanvas" width="260" height="260"></canvas>
+        <div class="qr-logo" id="qrLogo"><img src="assets/bmtc_logo.png" alt="BMTC" /></div>
+      </div>
+    </div>
+
+    <div class="tc-row" id="btnTerms">Terms and Conditions <span>›</span></div>
+  </div>
+</div>
+
+<!-- ============ SCREEN 3 · VALIDATE PASS (ValidateTicketPassActivity) ============ -->
+<div class="screen screen-dark" id="screen-validate">
+  <div class="scanner">
+    <button class="sc-back" id="scBack"><img src="assets/ic_back_nav_white.svg" alt="Back" /></button>
+
+    <!-- tvNote · rounded_rect_gray tinted light_blue_bg, blue_700 text, ic_scan_qr_note -->
+    <div class="note-banner">
+      <img src="assets/ic_scan_qr_note.svg" alt="" />
+      <span>Enter bus number or Scan QR to validate</span>
+    </div>
+
+    <div class="reticle">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <span class="scan-line"></span>
+    </div>
+    <video id="video" playsinline muted hidden></video>
+
+    <!-- zoom + torch controls · lay_cam_controls: naturalGray #212121 pills -->
+    <div class="zoom-row">
+      <div class="zoom-pill">
+        <img class="zoom-glass" src="assets/ic_zoom.svg" alt="" />
+        <div class="zoom-track"><div class="zoom-dot"></div></div>
+      </div>
+      <button class="torch-btn" id="btnTorch" title="Torch"><img src="assets/ic_flash_off.svg" alt="" /></button>
+    </div>
+  </div>
+
+  <div class="sheet" id="busSheet">
+    <div class="sheet-grab"></div>
+    <div class="sheet-title">Enter bus number</div>
+    <select id="busPrefix" class="bus-prefix">
+      <option value="">Select bus number prefix</option>
+    </select>
+    <div class="pins" id="pins">
+      <input class="pin" maxlength="1" inputmode="numeric" />
+      <input class="pin" maxlength="1" inputmode="numeric" />
+      <input class="pin" maxlength="1" inputmode="numeric" />
+      <input class="pin" maxlength="1" inputmode="numeric" />
+    </div>
+    <div class="sheet-error" id="busError" hidden></div>
+    <div class="sheet-actions">
+      <button class="btn-outline sheet-scan" id="btnScanBusQr">Scan Bus QR</button>
+      <button class="btn-primary" id="btnValidateNow" disabled>Validate</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SCREEN 4 · PASS SETTINGS (edit passenger data) ================= -->
+<div class="screen" id="screen-settings">
+  <header class="toolbar">
+    <button class="tb-back" id="setBack"><img src="assets/ic_back_nav.svg" alt="Back" /></button>
+    <span class="toolbar-title">Pass Settings</span>
+  </header>
+
+  <div class="page">
+    <p class="note" style="margin:0 0 4px">
+      Edit the passenger data shown on the pass. Changes are saved locally and reflected
+      immediately on the pass screen, the QR payload and the Bookings list.
+    </p>
+
+    <!-- which pass to edit -->
+    <div class="card">
+      <div class="card-title-sm">Select pass</div>
+      <select id="setPassSelect" class="set-select"></select>
+    </div>
+
+    <!-- passenger photo -->
+    <div class="card">
+      <div class="card-title-sm">Passenger photo</div>
+      <div class="photo-row">
+        <div class="photo-preview" id="setPhotoPreview"></div>
+        <div class="photo-actions">
+          <input type="file" id="setPhotoInput" accept="image/*" />
+          <button class="btn-outline btn-small" id="setPhotoClear">Remove photo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- name + id -->
+    <div class="card">
+      <div class="card-title-sm">Identity</div>
+      <label class="fl">Passenger name
+        <input id="setName" type="text" /></label>
+      <label class="fl">Identification type
+        <select id="setIdType">
+          <option>Aadhar Card</option><option>Driving Licence</option>
+          <option>PAN Card</option><option>Voter ID</option><option>Passport</option>
+        </select></label>
+      <label class="fl">Identification number (Last 4 digits)
+        <input id="setIdNo" type="text" maxlength="4" inputmode="numeric" /></label>
+    </div>
+
+    <!-- pass dates + fare -->
+    <div class="card">
+      <div class="card-title-sm">Pass period</div>
+      <label class="fl">Pass purchase date
+        <input id="setPurchased" type="datetime-local" /></label>
+      <label class="fl">Pass valid from
+        <input id="setFrom" type="datetime-local" /></label>
+      <label class="fl">Pass valid till
+        <input id="setTill" type="datetime-local" /></label>
+      <label class="fl">Pass fare (₹)
+        <input id="setFare" type="number" min="0" step="1" /></label>
+      <p class="note">In the app these come from the server (<code>pass/getPass</code>).
+        Editing them here only changes this local replica.</p>
+    </div>
+
+    <!-- pass meta -->
+    <div class="card">
+      <div class="card-title-sm">Pass</div>
+      <label class="fl">Pass name
+        <input id="setPassName" type="text" /></label>
+      <label class="fl">Pass type
+        <select id="setPassType"><option>Weekly</option><option>Monthly</option><option>Quarterly</option></select></label>
+      <label class="fl">Category
+        <select id="setCategory"><option>Ordinary</option><option>Vajra</option><option>Atal Sarathi</option></select></label>
+      <label class="fl">Pass ID (TPASS#########)
+        <input id="setPassID" type="text" /></label>
+      <div class="fl">Status
+        <div class="seg" id="setStatus">
+          <button class="seg-btn" data-status="active">Active</button>
+          <button class="seg-btn" data-status="cancelled">Cancelled</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- validation state -->
+    <div class="card">
+      <div class="card-title-sm">Validation</div>
+      <div class="fl">Last validated state
+        <div class="seg" id="setValidated">
+          <button class="seg-btn" data-val="0">Not validated</button>
+          <button class="seg-btn" data-val="1">Validated</button>
+        </div>
+      </div>
+      <label class="fl">Validated by
+        <select id="setBy"><option value="self">Self</option><option value="conductor">Conductor</option><option value="line_checker">Line checker</option></select></label>
+    </div>
+
+    <!-- hidden backend / insights -->
+    <div class="card">
+      <div class="card-title-sm">Insights · hidden backend</div>
+      <p class="note" style="margin-top:0">
+        The app keeps no local pass data — everything comes from these read-only APIs.
+        The replica mirrors the same objects, so you can inspect what the server would send.
+      </p>
+      <div class="ins-row"><span class="ins-k">localStorage key</span><code>bmtc_passes_v3</code></div>
+      <div class="ins-endpoints">
+        <div class="ins-ep"><b>POST</b> pass/getPass <span class="ins-ro">read-only</span>
+          <span class="ins-note">pass list + is_validated.detail.qr_data (the QR the app shows)</span></div>
+        <div class="ins-ep"><b>GET</b> pass/getPassCategory <span class="ins-ro">read-only</span></div>
+        <div class="ins-ep"><b>GET</b> pass/getPassPlan <span class="ins-ro">read-only</span>
+          <span class="ins-note">server total_fare</span></div>
+        <div class="ins-ep"><b>GET</b> live-tracking…/bus-num-prefix <span class="ins-ro">read-only</span>
+          <span class="ins-note">authenticated bus prefixes (401 without token)</span></div>
+        <div class="ins-ep"><b>POST</b> live-tracking…/route-detail-by-vehicle <span class="ins-ro">read-only</span>
+          <span class="ins-note">the fleet check behind "Bus not found"</span></div>
+        <div class="ins-ep ins-never">⛔ cancelPass / payment / validatePass — never called</div>
+      </div>
+      <button class="btn-outline btn-small" id="btnShowJson">Show raw registry JSON</button>
+      <button class="btn-outline btn-small" id="btnCopyJson">Copy JSON</button>
+      <pre class="ins-json" id="insJson" hidden></pre>
+    </div>
+
+    <button class="btn-primary btn-block" id="btnSaveSettings">Save changes</button>
+    <button class="btn-outline" id="btnDeletePass">Delete this pass</button>
+  </div>
+</div>
+
+<!-- ================= POPUP · popup_pass_validation_success ================= -->
+<div class="popup-backdrop" id="popup" hidden>
+  <div class="popup" id="popupBox">
+    <div class="anim" id="successAnim"></div>
+    <div class="anim-error" id="errorAnim" hidden>⚠️</div>
+    <div class="popup-title" id="popupTitle">Pass Validation Successful</div>
+    <div class="popup-msg" id="popupMsg" hidden></div>
+    <div class="popup-rows" id="popupRows">
+      <div class="prow"><span>Pass number</span><b id="pPassNo">—</b></div>
+      <div class="prow"><span>Pass type</span><b id="pPassType">—</b></div>
+      <div class="prow"><span>Pass valid till</span><b id="pValidTill">—</b></div>
+      <div class="prow prow-fare"><span>Pass fare</span><b id="pFare">—</b></div>
+    </div>
+    <button class="btn-primary popup-btn" id="popupBtn">Okay</button>
+  </div>
+</div>
+
+<script src="vendor/qrcode.min.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script src="vendor/lottie.min.js"></script>
+<script src="js/app.js?v=8"></script>
+</body>
+</html>
