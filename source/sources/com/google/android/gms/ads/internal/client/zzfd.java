@@ -1,0 +1,123 @@
+package com.google.android.gms.ads.internal.client;
+
+import android.graphics.drawable.Drawable;
+import android.os.RemoteException;
+import androidx.annotation.Nullable;
+import com.google.android.gms.ads.MediaContent;
+import com.google.android.gms.ads.VideoController;
+import com.google.android.gms.dynamic.IObjectWrapper;
+import com.google.android.gms.dynamic.ObjectWrapper;
+import com.google.android.gms.internal.ads.zzbfv;
+import com.google.android.gms.internal.ads.zzbgs;
+import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads-lite@@23.5.0 */
+/* JADX INFO: loaded from: classes4.dex */
+public final class zzfd implements MediaContent {
+    private final zzbfv zza;
+    private final VideoController zzb = new VideoController();
+
+    @Nullable
+    private final zzbgs zzc;
+
+    public zzfd(zzbfv zzbfvVar, @Nullable zzbgs zzbgsVar) {
+        this.zza = zzbfvVar;
+        this.zzc = zzbgsVar;
+    }
+
+    @Override // com.google.android.gms.ads.MediaContent
+    public final float getAspectRatio() {
+        try {
+            return this.zza.zze();
+        } catch (RemoteException e) {
+            com.google.android.gms.ads.internal.util.client.zzm.zzh("", e);
+            return BitmapDescriptorFactory.HUE_RED;
+        }
+    }
+
+    @Override // com.google.android.gms.ads.MediaContent
+    public final float getCurrentTime() {
+        try {
+            return this.zza.zzf();
+        } catch (RemoteException e) {
+            com.google.android.gms.ads.internal.util.client.zzm.zzh("", e);
+            return BitmapDescriptorFactory.HUE_RED;
+        }
+    }
+
+    @Override // com.google.android.gms.ads.MediaContent
+    public final float getDuration() {
+        try {
+            return this.zza.zzg();
+        } catch (RemoteException e) {
+            com.google.android.gms.ads.internal.util.client.zzm.zzh("", e);
+            return BitmapDescriptorFactory.HUE_RED;
+        }
+    }
+
+    @Override // com.google.android.gms.ads.MediaContent
+    @Nullable
+    public final Drawable getMainImage() {
+        try {
+            IObjectWrapper iObjectWrapperZzi = this.zza.zzi();
+            if (iObjectWrapperZzi != null) {
+                return (Drawable) ObjectWrapper.unwrap(iObjectWrapperZzi);
+            }
+            return null;
+        } catch (RemoteException e) {
+            com.google.android.gms.ads.internal.util.client.zzm.zzh("", e);
+            return null;
+        }
+    }
+
+    @Override // com.google.android.gms.ads.MediaContent
+    public final VideoController getVideoController() {
+        try {
+            if (this.zza.zzh() != null) {
+                this.zzb.zzb(this.zza.zzh());
+            }
+        } catch (RemoteException e) {
+            com.google.android.gms.ads.internal.util.client.zzm.zzh("Exception occurred while getting video controller", e);
+        }
+        return this.zzb;
+    }
+
+    @Override // com.google.android.gms.ads.MediaContent
+    public final boolean hasVideoContent() {
+        try {
+            return this.zza.zzl();
+        } catch (RemoteException e) {
+            com.google.android.gms.ads.internal.util.client.zzm.zzh("", e);
+            return false;
+        }
+    }
+
+    @Override // com.google.android.gms.ads.MediaContent
+    public final void setMainImage(@Nullable Drawable drawable) {
+        try {
+            this.zza.zzj(ObjectWrapper.wrap(drawable));
+        } catch (RemoteException e) {
+            com.google.android.gms.ads.internal.util.client.zzm.zzh("", e);
+        }
+    }
+
+    @Override // com.google.android.gms.ads.MediaContent
+    @Nullable
+    public final zzbgs zza() {
+        return this.zzc;
+    }
+
+    @Override // com.google.android.gms.ads.MediaContent
+    public final boolean zzb() {
+        try {
+            return this.zza.zzk();
+        } catch (RemoteException e) {
+            com.google.android.gms.ads.internal.util.client.zzm.zzh("", e);
+            return false;
+        }
+    }
+
+    public final zzbfv zzc() {
+        return this.zza;
+    }
+}

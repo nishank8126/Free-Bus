@@ -1,0 +1,130 @@
+package com.google.android.material.bottomappbar;
+
+import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.android.material.shape.EdgeTreatment;
+import com.google.android.material.shape.ShapePath;
+
+/* JADX INFO: loaded from: classes5.dex */
+public class BottomAppBarTopEdgeTreatment extends EdgeTreatment implements Cloneable {
+    public float cradleVerticalOffset;
+    public float fabCornerSize = -1.0f;
+    public float fabDiameter;
+    public float fabMargin;
+    public float horizontalOffset;
+    public float roundedCornerRadius;
+
+    public BottomAppBarTopEdgeTreatment(float f, float f2, float f3) {
+        this.fabMargin = f;
+        this.roundedCornerRadius = f2;
+        setCradleVerticalOffset(f3);
+        this.horizontalOffset = BitmapDescriptorFactory.HUE_RED;
+    }
+
+    @Override // com.google.android.material.shape.EdgeTreatment
+    public void getEdgePath(float f, float f2, float f3, ShapePath shapePath) {
+        float f4;
+        float f5;
+        float f6 = this.fabDiameter;
+        if (f6 == BitmapDescriptorFactory.HUE_RED) {
+            shapePath.lineTo(f, BitmapDescriptorFactory.HUE_RED);
+            return;
+        }
+        float f7 = ((this.fabMargin * 2.0f) + f6) / 2.0f;
+        float f8 = f3 * this.roundedCornerRadius;
+        float f9 = f2 + this.horizontalOffset;
+        float f10 = (this.cradleVerticalOffset * f3) + ((1.0f - f3) * f7);
+        if (f10 / f7 >= 1.0f) {
+            shapePath.lineTo(f, BitmapDescriptorFactory.HUE_RED);
+            return;
+        }
+        float f11 = this.fabCornerSize;
+        float f12 = f11 * f3;
+        boolean z = f11 == -1.0f || Math.abs((f11 * 2.0f) - f6) < 0.1f;
+        if (z) {
+            f4 = f10;
+            f5 = 0.0f;
+        } else {
+            f5 = 1.75f;
+            f4 = 0.0f;
+        }
+        float f13 = f7 + f8;
+        float f14 = f4 + f8;
+        float fSqrt = (float) Math.sqrt((f13 * f13) - (f14 * f14));
+        float f15 = f9 - fSqrt;
+        float f16 = f9 + fSqrt;
+        float degrees = (float) Math.toDegrees(Math.atan(fSqrt / f14));
+        float f17 = (90.0f - degrees) + f5;
+        shapePath.lineTo(f15, BitmapDescriptorFactory.HUE_RED);
+        float f18 = f15 - f8;
+        float f19 = f15 + f8;
+        float f20 = f8 * 2.0f;
+        shapePath.addArc(f18, BitmapDescriptorFactory.HUE_RED, f19, f20, 270.0f, degrees);
+        if (z) {
+            shapePath.addArc(f9 - f7, (-f7) - f4, f9 + f7, f7 - f4, 180.0f - f17, (f17 * 2.0f) - 180.0f);
+        } else {
+            float f21 = this.fabMargin;
+            float f22 = f12 * 2.0f;
+            float f23 = f21 + f22;
+            float f24 = f9 - f7;
+            shapePath.addArc(f24, -(f12 + f21), f23 + f24, f21 + f12, 180.0f - f17, ((f17 * 2.0f) - 180.0f) / 2.0f);
+            float f25 = f9 + f7;
+            float f26 = this.fabMargin;
+            shapePath.lineTo(f25 - ((f26 / 2.0f) + f12), f26 + f12);
+            float f27 = this.fabMargin;
+            shapePath.addArc(f25 - (f22 + f27), -(f12 + f27), f25, f27 + f12, 90.0f, f17 - 90.0f);
+        }
+        shapePath.addArc(f16 - f8, BitmapDescriptorFactory.HUE_RED, f16 + f8, f20, 270.0f - degrees, degrees);
+        shapePath.lineTo(f, BitmapDescriptorFactory.HUE_RED);
+    }
+
+    public float getFabDiameter() {
+        return this.fabDiameter;
+    }
+
+    public void setFabDiameter(float f) {
+        this.fabDiameter = f;
+    }
+
+    public void setHorizontalOffset(float f) {
+        this.horizontalOffset = f;
+    }
+
+    public float getHorizontalOffset() {
+        return this.horizontalOffset;
+    }
+
+    public float getCradleVerticalOffset() {
+        return this.cradleVerticalOffset;
+    }
+
+    public void setCradleVerticalOffset(float f) {
+        if (f < BitmapDescriptorFactory.HUE_RED) {
+            throw new IllegalArgumentException("cradleVerticalOffset must be positive.");
+        }
+        this.cradleVerticalOffset = f;
+    }
+
+    public float getFabCradleMargin() {
+        return this.fabMargin;
+    }
+
+    public void setFabCradleMargin(float f) {
+        this.fabMargin = f;
+    }
+
+    public float getFabCradleRoundedCornerRadius() {
+        return this.roundedCornerRadius;
+    }
+
+    public void setFabCradleRoundedCornerRadius(float f) {
+        this.roundedCornerRadius = f;
+    }
+
+    public float getFabCornerRadius() {
+        return this.fabCornerSize;
+    }
+
+    public void setFabCornerSize(float f) {
+        this.fabCornerSize = f;
+    }
+}

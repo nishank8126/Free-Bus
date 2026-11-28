@@ -1,0 +1,17 @@
+package com.google.maps.android.data.kml;
+
+import com.google.maps.android.data.MultiGeometry;
+import java.util.ArrayList;
+
+/* JADX INFO: loaded from: classes5.dex */
+public class KmlMultiGeometry extends MultiGeometry {
+    @Override // com.google.maps.android.data.MultiGeometry
+    public ArrayList getGeometryObject() {
+        return new ArrayList(super.getGeometryObject());
+    }
+
+    @Override // com.google.maps.android.data.MultiGeometry
+    public String toString() {
+        return getGeometryType() + "{\n geometries=" + getGeometryObject() + "\n}\n";
+    }
+}

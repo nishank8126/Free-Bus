@@ -1,0 +1,44 @@
+.class public final Landroidx/savedstate/serialization/serializers/DefaultJavaSerializableSerializer;
+.super Landroidx/savedstate/serialization/serializers/JavaSerializableSerializer;
+.source "BuiltInSerializer.android.kt"
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Landroidx/savedstate/serialization/serializers/JavaSerializableSerializer<",
+        "Ljava/io/Serializable;",
+        ">;"
+    }
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+.end annotation
+
+
+# static fields
+.field public static final INSTANCE:Landroidx/savedstate/serialization/serializers/DefaultJavaSerializableSerializer;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    .line 0
+    new-instance v0, Landroidx/savedstate/serialization/serializers/DefaultJavaSerializableSerializer;
+
+    invoke-direct {v0}, Landroidx/savedstate/serialization/serializers/DefaultJavaSerializableSerializer;-><init>()V
+
+    sput-object v0, Landroidx/savedstate/serialization/serializers/DefaultJavaSerializableSerializer;->INSTANCE:Landroidx/savedstate/serialization/serializers/DefaultJavaSerializableSerializer;
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .locals 0
+
+    .line 129
+    invoke-direct {p0}, Landroidx/savedstate/serialization/serializers/JavaSerializableSerializer;-><init>()V
+
+    return-void
+.end method

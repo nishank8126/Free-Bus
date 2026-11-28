@@ -1,0 +1,57 @@
+.class final Lcom/google/android/gms/internal/ads/zzbix;
+.super Ljava/lang/Object;
+.source "com.google.android.gms:play-services-ads@@23.5.0"
+
+# interfaces
+.implements Lcom/google/android/gms/internal/ads/zzbjr;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    .line 0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final bridge synthetic zza(Ljava/lang/Object;Ljava/util/Map;)V
+    .locals 1
+
+    .line 1
+    check-cast p1, Lcom/google/android/gms/internal/ads/zzcfk;
+
+    .line 2
+    invoke-interface {p1}, Lcom/google/android/gms/internal/ads/zzcfk;->zzK()Lcom/google/android/gms/internal/ads/zzbfm;
+
+    move-result-object p2
+
+    const-string v0, "nativeClickMetaReady"
+
+    if-eqz p2, :cond_0
+
+    .line 3
+    invoke-interface {p2}, Lcom/google/android/gms/internal/ads/zzbfm;->zzb()Lorg/json/JSONObject;
+
+    move-result-object p2
+
+    if-eqz p2, :cond_0
+
+    .line 5
+    invoke-interface {p1, v0, p2}, Lcom/google/android/gms/internal/ads/zzbmm;->zze(Ljava/lang/String;Lorg/json/JSONObject;)V
+
+    return-void
+
+    .line 4
+    :cond_0
+    new-instance p2, Lorg/json/JSONObject;
+
+    invoke-direct {p2}, Lorg/json/JSONObject;-><init>()V
+
+    invoke-interface {p1, v0, p2}, Lcom/google/android/gms/internal/ads/zzbmm;->zze(Ljava/lang/String;Lorg/json/JSONObject;)V
+
+    return-void
+.end method

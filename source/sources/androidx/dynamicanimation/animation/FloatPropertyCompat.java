@@ -1,0 +1,14 @@
+package androidx.dynamicanimation.animation;
+
+/* JADX INFO: loaded from: classes3.dex */
+public abstract class FloatPropertyCompat<T> {
+    public final String mPropertyName;
+
+    public abstract float getValue(Object obj);
+
+    public abstract void setValue(Object obj, float f);
+
+    public FloatPropertyCompat(String str) {
+        this.mPropertyName = str;
+    }
+}

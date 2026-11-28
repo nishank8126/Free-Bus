@@ -1,0 +1,16 @@
+package androidx.databinding.adapters;
+
+import androidx.annotation.RestrictTo;
+import androidx.databinding.BindingMethods;
+
+/* JADX INFO: loaded from: classes.dex */
+@BindingMethods
+@RestrictTo
+public class AutoCompleteTextViewBindingAdapter {
+
+    public interface FixText {
+    }
+
+    public interface IsValid {
+    }
+}

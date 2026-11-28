@@ -1,0 +1,36 @@
+.class public final synthetic Lorg/transhelp/bykerr/uiRevamp/ui/fragments/SelectSourceStopFragment$$ExternalSyntheticLambda2;
+.super Ljava/lang/Object;
+.source "R8$$SyntheticClass"
+
+# interfaces
+.implements Landroid/view/View$OnClickListener;
+
+
+# instance fields
+.field public final synthetic f$0:Lorg/transhelp/bykerr/uiRevamp/ui/fragments/SelectSourceStopFragment;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lorg/transhelp/bykerr/uiRevamp/ui/fragments/SelectSourceStopFragment;)V
+    .locals 0
+
+    .line 0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lorg/transhelp/bykerr/uiRevamp/ui/fragments/SelectSourceStopFragment$$ExternalSyntheticLambda2;->f$0:Lorg/transhelp/bykerr/uiRevamp/ui/fragments/SelectSourceStopFragment;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onClick(Landroid/view/View;)V
+    .locals 1
+
+    .line 0
+    iget-object v0, p0, Lorg/transhelp/bykerr/uiRevamp/ui/fragments/SelectSourceStopFragment$$ExternalSyntheticLambda2;->f$0:Lorg/transhelp/bykerr/uiRevamp/ui/fragments/SelectSourceStopFragment;
+
+    invoke-static {v0, p1}, Lorg/transhelp/bykerr/uiRevamp/ui/fragments/SelectSourceStopFragment;->$r8$lambda$HEH6VvqBjVprK7vMyA5M6n2yBlE(Lorg/transhelp/bykerr/uiRevamp/ui/fragments/SelectSourceStopFragment;Landroid/view/View;)V
+
+    return-void
+.end method

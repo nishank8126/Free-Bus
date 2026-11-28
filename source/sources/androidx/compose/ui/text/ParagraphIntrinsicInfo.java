@@ -1,0 +1,61 @@
+package androidx.compose.ui.text;
+
+import androidx.compose.runtime.internal.StabilityInferred;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/*  JADX ERROR: Error in decompile pass: KotlinMetadataDecompile
+    java.lang.IllegalArgumentException: Provided Metadata instance does not have metadataVersion in it and therefore is malformed and cannot be read.
+    	at kotlin.metadata.jvm.internal.JvmReadUtils.checkMetadataVersionForRead(JvmReadUtils.kt:79)
+    	at kotlin.metadata.jvm.internal.JvmReadUtils.readMetadataImpl$kotlin_metadata_jvm(JvmReadUtils.kt:46)
+    	at kotlin.metadata.jvm.KotlinClassMetadata$Companion.readLenient(KotlinClassMetadata.kt:418)
+    	at jadx.plugins.kotlin.metadata.utils.KotlinMetadataExtKt.getKotlinClassMetadata(KotlinMetadataExt.kt:68)
+    	at jadx.plugins.kotlin.metadata.utils.KmClassWrapper$Companion.getWrapper(KmClassWrapper.kt:31)
+    	at jadx.plugins.kotlin.metadata.pass.KotlinMetadataDecompilePass.visit(KotlinMetadataDecompilePass.kt:33)
+    */
+/* JADX INFO: compiled from: MultiParagraphIntrinsics.kt */
+/* JADX INFO: loaded from: classes.dex */
+@StabilityInferred
+@Metadata
+public final class ParagraphIntrinsicInfo {
+    public final int endIndex;
+    public final ParagraphIntrinsics intrinsics;
+    public final int startIndex;
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ParagraphIntrinsicInfo)) {
+            return false;
+        }
+        ParagraphIntrinsicInfo paragraphIntrinsicInfo = (ParagraphIntrinsicInfo) obj;
+        return Intrinsics.areEqual(this.intrinsics, paragraphIntrinsicInfo.intrinsics) && this.startIndex == paragraphIntrinsicInfo.startIndex && this.endIndex == paragraphIntrinsicInfo.endIndex;
+    }
+
+    public int hashCode() {
+        return (((this.intrinsics.hashCode() * 31) + this.startIndex) * 31) + this.endIndex;
+    }
+
+    public String toString() {
+        return "ParagraphIntrinsicInfo(intrinsics=" + this.intrinsics + ", startIndex=" + this.startIndex + ", endIndex=" + this.endIndex + ')';
+    }
+
+    public ParagraphIntrinsicInfo(ParagraphIntrinsics paragraphIntrinsics, int i, int i2) {
+        this.intrinsics = paragraphIntrinsics;
+        this.startIndex = i;
+        this.endIndex = i2;
+    }
+
+    public final ParagraphIntrinsics getIntrinsics() {
+        return this.intrinsics;
+    }
+
+    public final int getStartIndex() {
+        return this.startIndex;
+    }
+
+    public final int getEndIndex() {
+        return this.endIndex;
+    }
+}

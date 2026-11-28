@@ -1,0 +1,48 @@
+package com.google.firebase.installations.remote;
+
+import com.google.firebase.installations.Utils;
+import java.util.concurrent.TimeUnit;
+
+/* JADX INFO: loaded from: classes5.dex */
+public class RequestLimiter {
+    public static final long MAXIMUM_BACKOFF_DURATION_FOR_CONFIGURATION_ERRORS = TimeUnit.HOURS.toMillis(24);
+    public static final long MAXIMUM_BACKOFF_DURATION_FOR_SERVER_ERRORS = TimeUnit.MINUTES.toMillis(30);
+    public int attemptCount;
+    public long nextRequestTime;
+    public final Utils utils = Utils.getInstance();
+
+    public static boolean isRetryableError(int i) {
+        if (i != 429) {
+            return i >= 500 && i < 600;
+        }
+        return true;
+    }
+
+    public static boolean isSuccessfulOrRequiresNewFidCreation(int i) {
+        return (i >= 200 && i < 300) || i == 401 || i == 404;
+    }
+
+    public synchronized void setNextRequestTime(int i) {
+        if (isSuccessfulOrRequiresNewFidCreation(i)) {
+            resetBackoffStrategy();
+            return;
+        }
+        this.attemptCount++;
+        this.nextRequestTime = this.utils.currentTimeInMillis() + getBackoffDuration(i);
+    }
+
+    public final synchronized void resetBackoffStrategy() {
+        this.attemptCount = 0;
+    }
+
+    public final synchronized long getBackoffDuration(int i) {
+        if (!isRetryableError(i)) {
+            return MAXIMUM_BACKOFF_DURATION_FOR_CONFIGURATION_ERRORS;
+        }
+        return (long) Math.min(Math.pow(2.0d, this.attemptCount) + this.utils.getRandomDelayForSyncPrevention(), MAXIMUM_BACKOFF_DURATION_FOR_SERVER_ERRORS);
+    }
+
+    public synchronized boolean isRequestAllowed() {
+        return this.attemptCount == 0 || this.utils.currentTimeInMillis() > this.nextRequestTime;
+    }
+}

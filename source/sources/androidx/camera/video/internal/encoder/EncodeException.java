@@ -1,0 +1,18 @@
+package androidx.camera.video.internal.encoder;
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+/* JADX INFO: loaded from: classes.dex */
+public class EncodeException extends Exception {
+    private final int mErrorType;
+
+    @Retention(RetentionPolicy.SOURCE)
+    public @interface ErrorType {
+    }
+
+    public EncodeException(int i, String str, Throwable th) {
+        super(str, th);
+        this.mErrorType = i;
+    }
+}

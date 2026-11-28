@@ -1,0 +1,36 @@
+package com.bumptech.glide.load.engine.cache;
+
+import com.bumptech.glide.load.Key;
+import com.bumptech.glide.load.engine.Resource;
+
+/* JADX INFO: loaded from: classes3.dex */
+public class MemoryCacheAdapter implements MemoryCache {
+    public MemoryCache.ResourceRemovedListener listener;
+
+    @Override // com.bumptech.glide.load.engine.cache.MemoryCache
+    public void clearMemory() {
+    }
+
+    @Override // com.bumptech.glide.load.engine.cache.MemoryCache
+    public Resource remove(Key key) {
+        return null;
+    }
+
+    @Override // com.bumptech.glide.load.engine.cache.MemoryCache
+    public void trimMemory(int i) {
+    }
+
+    @Override // com.bumptech.glide.load.engine.cache.MemoryCache
+    public Resource put(Key key, Resource resource) {
+        if (resource == null) {
+            return null;
+        }
+        this.listener.onResourceRemoved(resource);
+        return null;
+    }
+
+    @Override // com.bumptech.glide.load.engine.cache.MemoryCache
+    public void setResourceRemovedListener(MemoryCache.ResourceRemovedListener resourceRemovedListener) {
+        this.listener = resourceRemovedListener;
+    }
+}

@@ -1,0 +1,77 @@
+.class public final Lcom/google/android/exoplayer2/audio/Ac3Util$SyncFrameInfo;
+.super Ljava/lang/Object;
+.source "Ac3Util.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/google/android/exoplayer2/audio/Ac3Util;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "SyncFrameInfo"
+.end annotation
+
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/google/android/exoplayer2/audio/Ac3Util$SyncFrameInfo$StreamType;
+    }
+.end annotation
+
+
+# instance fields
+.field public final bitrate:I
+
+.field public final channelCount:I
+
+.field public final frameSize:I
+
+.field public final mimeType:Ljava/lang/String;
+
+.field public final sampleCount:I
+
+.field public final sampleRate:I
+
+.field public final streamType:I
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/String;IIIIII)V
+    .locals 0
+
+    .line 97
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 98
+    iput-object p1, p0, Lcom/google/android/exoplayer2/audio/Ac3Util$SyncFrameInfo;->mimeType:Ljava/lang/String;
+
+    .line 99
+    iput p2, p0, Lcom/google/android/exoplayer2/audio/Ac3Util$SyncFrameInfo;->streamType:I
+
+    .line 100
+    iput p3, p0, Lcom/google/android/exoplayer2/audio/Ac3Util$SyncFrameInfo;->channelCount:I
+
+    .line 101
+    iput p4, p0, Lcom/google/android/exoplayer2/audio/Ac3Util$SyncFrameInfo;->sampleRate:I
+
+    .line 102
+    iput p5, p0, Lcom/google/android/exoplayer2/audio/Ac3Util$SyncFrameInfo;->frameSize:I
+
+    .line 103
+    iput p6, p0, Lcom/google/android/exoplayer2/audio/Ac3Util$SyncFrameInfo;->sampleCount:I
+
+    .line 104
+    iput p7, p0, Lcom/google/android/exoplayer2/audio/Ac3Util$SyncFrameInfo;->bitrate:I
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(Ljava/lang/String;IIIIIILcom/google/android/exoplayer2/audio/Ac3Util$1;)V
+    .locals 0
+
+    .line 49
+    invoke-direct/range {p0 .. p7}, Lcom/google/android/exoplayer2/audio/Ac3Util$SyncFrameInfo;-><init>(Ljava/lang/String;IIIIII)V
+
+    return-void
+.end method

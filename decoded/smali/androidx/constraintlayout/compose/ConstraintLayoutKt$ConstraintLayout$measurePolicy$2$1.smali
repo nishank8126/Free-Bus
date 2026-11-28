@@ -1,0 +1,128 @@
+.class public final Landroidx/constraintlayout/compose/ConstraintLayoutKt$ConstraintLayout$measurePolicy$2$1;
+.super Ljava/lang/Object;
+.source "ConstraintLayout.kt"
+
+# interfaces
+.implements Landroidx/compose/ui/layout/MeasurePolicy;
+
+
+# annotations
+.annotation runtime Lkotlin/Metadata;
+.end annotation
+
+
+# instance fields
+.field public final synthetic $constraintSet:Landroidx/constraintlayout/compose/ConstraintSet;
+
+.field public final synthetic $contentTracker:Landroidx/compose/runtime/MutableState;
+
+.field public final synthetic $measurer:Landroidx/constraintlayout/compose/Measurer;
+
+.field public final synthetic $optimizationLevel:I
+
+
+# virtual methods
+.method public synthetic maxIntrinsicHeight(Landroidx/compose/ui/layout/IntrinsicMeasureScope;Ljava/util/List;I)I
+    .locals 0
+
+    .line 0
+    invoke-static {p0, p1, p2, p3}, Landroidx/compose/ui/layout/MeasurePolicy$-CC;->$default$maxIntrinsicHeight(Landroidx/compose/ui/layout/MeasurePolicy;Landroidx/compose/ui/layout/IntrinsicMeasureScope;Ljava/util/List;I)I
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public synthetic maxIntrinsicWidth(Landroidx/compose/ui/layout/IntrinsicMeasureScope;Ljava/util/List;I)I
+    .locals 0
+
+    .line 0
+    invoke-static {p0, p1, p2, p3}, Landroidx/compose/ui/layout/MeasurePolicy$-CC;->$default$maxIntrinsicWidth(Landroidx/compose/ui/layout/MeasurePolicy;Landroidx/compose/ui/layout/IntrinsicMeasureScope;Ljava/util/List;I)I
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final measure-3p2s80s(Landroidx/compose/ui/layout/MeasureScope;Ljava/util/List;J)Landroidx/compose/ui/layout/MeasureResult;
+    .locals 8
+
+    .line 808
+    iget-object v0, p0, Landroidx/constraintlayout/compose/ConstraintLayoutKt$ConstraintLayout$measurePolicy$2$1;->$contentTracker:Landroidx/compose/runtime/MutableState;
+
+    invoke-interface {v0}, Landroidx/compose/runtime/MutableState;->getValue()Ljava/lang/Object;
+
+    .line 810
+    iget-object v1, p0, Landroidx/constraintlayout/compose/ConstraintLayoutKt$ConstraintLayout$measurePolicy$2$1;->$measurer:Landroidx/constraintlayout/compose/Measurer;
+
+    .line 812
+    invoke-interface {p1}, Landroidx/compose/ui/layout/IntrinsicMeasureScope;->getLayoutDirection()Landroidx/compose/ui/unit/LayoutDirection;
+
+    move-result-object v4
+
+    .line 813
+    iget-object v5, p0, Landroidx/constraintlayout/compose/ConstraintLayoutKt$ConstraintLayout$measurePolicy$2$1;->$constraintSet:Landroidx/constraintlayout/compose/ConstraintSet;
+
+    .line 815
+    iget v7, p0, Landroidx/constraintlayout/compose/ConstraintLayoutKt$ConstraintLayout$measurePolicy$2$1;->$optimizationLevel:I
+
+    move-object v6, p2
+
+    move-wide v2, p3
+
+    .line 810
+    invoke-virtual/range {v1 .. v7}, Landroidx/constraintlayout/compose/Measurer;->performMeasure-2eBlSMk(JLandroidx/compose/ui/unit/LayoutDirection;Landroidx/constraintlayout/compose/ConstraintSet;Ljava/util/List;I)J
+
+    move-result-wide p2
+
+    .line 817
+    invoke-static {p2, p3}, Landroidx/compose/ui/unit/IntSize;->getWidth-impl(J)I
+
+    move-result v1
+
+    invoke-static {p2, p3}, Landroidx/compose/ui/unit/IntSize;->getHeight-impl(J)I
+
+    move-result v2
+
+    new-instance v4, Landroidx/constraintlayout/compose/ConstraintLayoutKt$ConstraintLayout$measurePolicy$2$1$1;
+
+    iget-object p2, p0, Landroidx/constraintlayout/compose/ConstraintLayoutKt$ConstraintLayout$measurePolicy$2$1;->$measurer:Landroidx/constraintlayout/compose/Measurer;
+
+    invoke-direct {v4, p2, v6}, Landroidx/constraintlayout/compose/ConstraintLayoutKt$ConstraintLayout$measurePolicy$2$1$1;-><init>(Landroidx/constraintlayout/compose/Measurer;Ljava/util/List;)V
+
+    const/4 v5, 0x4
+
+    const/4 v6, 0x0
+
+    const/4 v3, 0x0
+
+    move-object v0, p1
+
+    invoke-static/range {v0 .. v6}, Landroidx/compose/ui/layout/MeasureScope$-CC;->layout$default(Landroidx/compose/ui/layout/MeasureScope;IILjava/util/Map;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Landroidx/compose/ui/layout/MeasureResult;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public synthetic minIntrinsicHeight(Landroidx/compose/ui/layout/IntrinsicMeasureScope;Ljava/util/List;I)I
+    .locals 0
+
+    .line 0
+    invoke-static {p0, p1, p2, p3}, Landroidx/compose/ui/layout/MeasurePolicy$-CC;->$default$minIntrinsicHeight(Landroidx/compose/ui/layout/MeasurePolicy;Landroidx/compose/ui/layout/IntrinsicMeasureScope;Ljava/util/List;I)I
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public synthetic minIntrinsicWidth(Landroidx/compose/ui/layout/IntrinsicMeasureScope;Ljava/util/List;I)I
+    .locals 0
+
+    .line 0
+    invoke-static {p0, p1, p2, p3}, Landroidx/compose/ui/layout/MeasurePolicy$-CC;->$default$minIntrinsicWidth(Landroidx/compose/ui/layout/MeasurePolicy;Landroidx/compose/ui/layout/IntrinsicMeasureScope;Ljava/util/List;I)I
+
+    move-result p1
+
+    return p1
+.end method

@@ -1,0 +1,130 @@
+package okhttp3.internal.platform;
+
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.NoSuchProviderException;
+import java.security.Provider;
+import java.util.Arrays;
+import java.util.List;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
+import javax.net.ssl.TrustManager;
+import javax.net.ssl.TrustManagerFactory;
+import javax.net.ssl.X509TrustManager;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+import org.bouncycastle.jsse.provider.BouncyCastleJsseProvider;
+
+/*  JADX ERROR: Error in decompile pass: KotlinMetadataDecompile
+    java.lang.IllegalArgumentException: Provided Metadata instance does not have metadataVersion in it and therefore is malformed and cannot be read.
+    	at kotlin.metadata.jvm.internal.JvmReadUtils.checkMetadataVersionForRead(JvmReadUtils.kt:79)
+    	at kotlin.metadata.jvm.internal.JvmReadUtils.readMetadataImpl$kotlin_metadata_jvm(JvmReadUtils.kt:46)
+    	at kotlin.metadata.jvm.KotlinClassMetadata$Companion.readLenient(KotlinClassMetadata.kt:418)
+    	at jadx.plugins.kotlin.metadata.utils.KotlinMetadataExtKt.getKotlinClassMetadata(KotlinMetadataExt.kt:68)
+    	at jadx.plugins.kotlin.metadata.utils.KmClassWrapper$Companion.getWrapper(KmClassWrapper.kt:31)
+    	at jadx.plugins.kotlin.metadata.pass.KotlinMetadataDecompilePass.visit(KotlinMetadataDecompilePass.kt:33)
+    	at jadx.plugins.kotlin.metadata.pass.KotlinMetadataDecompilePass.visit(KotlinMetadataDecompilePass.kt:31)
+    */
+/* JADX INFO: compiled from: BouncyCastlePlatform.kt */
+/* JADX INFO: loaded from: classes6.dex */
+@Metadata
+@SourceDebugExtension
+public final class BouncyCastlePlatform extends Platform {
+    public static final Companion Companion;
+    public static final boolean isSupported;
+    public final Provider provider;
+
+    public /* synthetic */ BouncyCastlePlatform(DefaultConstructorMarker defaultConstructorMarker) {
+        this();
+    }
+
+    private BouncyCastlePlatform() {
+        this.provider = new BouncyCastleJsseProvider();
+    }
+
+    @Override // okhttp3.internal.platform.Platform
+    public SSLContext newSSLContext() throws NoSuchAlgorithmException {
+        SSLContext sSLContext = SSLContext.getInstance("TLS", this.provider);
+        Intrinsics.checkNotNullExpressionValue(sSLContext, "getInstance(\"TLS\", provider)");
+        return sSLContext;
+    }
+
+    @Override // okhttp3.internal.platform.Platform
+    public X509TrustManager platformTrustManager() throws NoSuchAlgorithmException, KeyStoreException, NoSuchProviderException {
+        TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance("PKIX", "BCJSSE");
+        trustManagerFactory.init((KeyStore) null);
+        TrustManager[] trustManagers = trustManagerFactory.getTrustManagers();
+        Intrinsics.checkNotNull(trustManagers);
+        if (trustManagers.length == 1) {
+            TrustManager trustManager = trustManagers[0];
+            if (trustManager instanceof X509TrustManager) {
+                Intrinsics.checkNotNull(trustManager, "null cannot be cast to non-null type javax.net.ssl.X509TrustManager");
+                return (X509TrustManager) trustManager;
+            }
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append("Unexpected default trust managers: ");
+        String string = Arrays.toString(trustManagers);
+        Intrinsics.checkNotNullExpressionValue(string, "toString(this)");
+        sb.append(string);
+        throw new IllegalStateException(sb.toString().toString());
+    }
+
+    @Override // okhttp3.internal.platform.Platform
+    public X509TrustManager trustManager(SSLSocketFactory sslSocketFactory) {
+        Intrinsics.checkNotNullParameter(sslSocketFactory, "sslSocketFactory");
+        throw new UnsupportedOperationException("clientBuilder.sslSocketFactory(SSLSocketFactory) not supported with BouncyCastle");
+    }
+
+    @Override // okhttp3.internal.platform.Platform
+    public void configureTlsExtensions(SSLSocket sslSocket, String str, List protocols) {
+        Intrinsics.checkNotNullParameter(sslSocket, "sslSocket");
+        Intrinsics.checkNotNullParameter(protocols, "protocols");
+        super.configureTlsExtensions(sslSocket, str, protocols);
+    }
+
+    @Override // okhttp3.internal.platform.Platform
+    public String getSelectedProtocol(SSLSocket sslSocket) {
+        Intrinsics.checkNotNullParameter(sslSocket, "sslSocket");
+        return super.getSelectedProtocol(sslSocket);
+    }
+
+    /* JADX INFO: compiled from: BouncyCastlePlatform.kt */
+    @Metadata
+    public static final class Companion {
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private Companion() {
+        }
+
+        public final boolean isSupported() {
+            return BouncyCastlePlatform.isSupported;
+        }
+
+        public final BouncyCastlePlatform buildIfSupported() {
+            DefaultConstructorMarker defaultConstructorMarker = null;
+            if (isSupported()) {
+                return new BouncyCastlePlatform(defaultConstructorMarker);
+            }
+            return null;
+        }
+    }
+
+    static {
+        Companion companion = new Companion(null);
+        Companion = companion;
+        boolean z = false;
+        try {
+            Class.forName("org.bouncycastle.jsse.provider.BouncyCastleJsseProvider", false, companion.getClass().getClassLoader());
+            z = true;
+        } catch (ClassNotFoundException unused) {
+        }
+        isSupported = z;
+    }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="ticket_fare_and_count_">
+        <item quantity="one">%d ಟಿಕೆಟ್ x ₹ %.2f</item>
+        <item quantity="other">%d ಟಿಕೆಟ್‌ಗಳು x ₹ %.2f</item>
+    </plurals>
+    <plurals name="tickets_added">
+        <item quantity="one">%s ಟಿಕೆಟ್ ಸೇರಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%s ಟಿಕೆಟ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ</item>
+    </plurals>
+</resources>

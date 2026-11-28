@@ -1,0 +1,8 @@
+package com.google.android.gms.internal.ads;
+
+import com.google.android.gms.internal.ads.zzhai;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads-lite@@23.5.0 */
+/* JADX INFO: loaded from: classes4.dex */
+public class zzgyf<ContainingType extends zzhai, Type> {
+}

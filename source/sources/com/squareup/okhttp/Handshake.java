@@ -1,0 +1,79 @@
+package com.squareup.okhttp;
+
+import com.squareup.okhttp.internal.Util;
+import java.security.cert.Certificate;
+import java.util.Collections;
+import java.util.List;
+import javax.net.ssl.SSLPeerUnverifiedException;
+import javax.net.ssl.SSLSession;
+
+/* JADX INFO: loaded from: classes5.dex */
+public final class Handshake {
+    public final String cipherSuite;
+    public final List localCertificates;
+    public final List peerCertificates;
+
+    public Handshake(String str, List list, List list2) {
+        this.cipherSuite = str;
+        this.peerCertificates = list;
+        this.localCertificates = list2;
+    }
+
+    public static Handshake get(SSLSession sSLSession) {
+        Certificate[] peerCertificates;
+        List listImmutableList;
+        List listImmutableList2;
+        String cipherSuite = sSLSession.getCipherSuite();
+        if (cipherSuite == null) {
+            throw new IllegalStateException("cipherSuite == null");
+        }
+        try {
+            peerCertificates = sSLSession.getPeerCertificates();
+        } catch (SSLPeerUnverifiedException unused) {
+            peerCertificates = null;
+        }
+        if (peerCertificates != null) {
+            listImmutableList = Util.immutableList(peerCertificates);
+        } else {
+            listImmutableList = Collections.EMPTY_LIST;
+        }
+        Certificate[] localCertificates = sSLSession.getLocalCertificates();
+        if (localCertificates != null) {
+            listImmutableList2 = Util.immutableList(localCertificates);
+        } else {
+            listImmutableList2 = Collections.EMPTY_LIST;
+        }
+        return new Handshake(cipherSuite, listImmutableList, listImmutableList2);
+    }
+
+    public static Handshake get(String str, List list, List list2) {
+        if (str == null) {
+            throw new IllegalArgumentException("cipherSuite == null");
+        }
+        return new Handshake(str, Util.immutableList(list), Util.immutableList(list2));
+    }
+
+    public String cipherSuite() {
+        return this.cipherSuite;
+    }
+
+    public List peerCertificates() {
+        return this.peerCertificates;
+    }
+
+    public List localCertificates() {
+        return this.localCertificates;
+    }
+
+    public boolean equals(Object obj) {
+        if (!(obj instanceof Handshake)) {
+            return false;
+        }
+        Handshake handshake = (Handshake) obj;
+        return this.cipherSuite.equals(handshake.cipherSuite) && this.peerCertificates.equals(handshake.peerCertificates) && this.localCertificates.equals(handshake.localCertificates);
+    }
+
+    public int hashCode() {
+        return ((((527 + this.cipherSuite.hashCode()) * 31) + this.peerCertificates.hashCode()) * 31) + this.localCertificates.hashCode();
+    }
+}

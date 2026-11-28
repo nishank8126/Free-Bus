@@ -1,0 +1,40 @@
+package com.google.android.gms.internal.ads;
+
+import android.content.Context;
+import androidx.annotation.Nullable;
+import java.util.ArrayList;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads@@23.5.0 */
+/* JADX INFO: loaded from: classes4.dex */
+final class zzcvm implements zzcya, zzcxh {
+    private final zzfet zza;
+
+    public zzcvm(Context context, zzfet zzfetVar, zzbtl zzbtlVar) {
+        this.zza = zzfetVar;
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzcxh
+    public final void zzdj(@Nullable Context context) {
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzcxh
+    public final void zzdl(@Nullable Context context) {
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzcxh
+    public final void zzdm(@Nullable Context context) {
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzcya
+    public final void zzs() {
+        zzbtm zzbtmVar = this.zza.zzad;
+        if (zzbtmVar == null || !zzbtmVar.zza) {
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        if (this.zza.zzad.zzb.isEmpty()) {
+            return;
+        }
+        arrayList.add(this.zza.zzad.zzb);
+    }
+}

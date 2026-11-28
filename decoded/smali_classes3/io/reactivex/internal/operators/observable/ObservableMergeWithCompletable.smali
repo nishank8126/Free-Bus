@@ -1,0 +1,52 @@
+.class public final Lio/reactivex/internal/operators/observable/ObservableMergeWithCompletable;
+.super Lio/reactivex/internal/operators/observable/AbstractObservableWithUpstream;
+.source "ObservableMergeWithCompletable.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lio/reactivex/internal/operators/observable/ObservableMergeWithCompletable$MergeWithObserver;
+    }
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<T:",
+        "Ljava/lang/Object;",
+        ">",
+        "Lio/reactivex/internal/operators/observable/AbstractObservableWithUpstream;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final other:Lio/reactivex/CompletableSource;
+
+
+# virtual methods
+.method public subscribeActual(Lio/reactivex/Observer;)V
+    .locals 1
+
+    .line 41
+    new-instance v0, Lio/reactivex/internal/operators/observable/ObservableMergeWithCompletable$MergeWithObserver;
+
+    invoke-direct {v0, p1}, Lio/reactivex/internal/operators/observable/ObservableMergeWithCompletable$MergeWithObserver;-><init>(Lio/reactivex/Observer;)V
+
+    .line 42
+    invoke-interface {p1, v0}, Lio/reactivex/Observer;->onSubscribe(Lio/reactivex/disposables/Disposable;)V
+
+    .line 43
+    iget-object p1, p0, Lio/reactivex/internal/operators/observable/AbstractObservableWithUpstream;->source:Lio/reactivex/ObservableSource;
+
+    invoke-interface {p1, v0}, Lio/reactivex/ObservableSource;->subscribe(Lio/reactivex/Observer;)V
+
+    .line 44
+    iget-object p1, p0, Lio/reactivex/internal/operators/observable/ObservableMergeWithCompletable;->other:Lio/reactivex/CompletableSource;
+
+    iget-object v0, v0, Lio/reactivex/internal/operators/observable/ObservableMergeWithCompletable$MergeWithObserver;->otherObserver:Lio/reactivex/internal/operators/observable/ObservableMergeWithCompletable$MergeWithObserver$OtherObserver;
+
+    invoke-interface {p1, v0}, Lio/reactivex/CompletableSource;->subscribe(Lio/reactivex/CompletableObserver;)V
+
+    return-void
+.end method

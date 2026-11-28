@@ -1,0 +1,111 @@
+package com.google.crypto.tink;
+
+import com.google.android.gms.measurement.api.AppMeasurementSdk;
+import com.google.crypto.tink.proto.EncryptedKeyset;
+import com.google.crypto.tink.proto.KeyData;
+import com.google.crypto.tink.proto.Keyset;
+import com.google.crypto.tink.proto.KeysetInfo;
+import com.google.crypto.tink.subtle.Base64;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.Charset;
+import java.util.Iterator;
+
+/* JADX INFO: loaded from: classes5.dex */
+public final class JsonKeysetWriter implements KeysetWriter {
+    public static final Charset UTF_8 = Charset.forName("UTF-8");
+    public final OutputStream outputStream;
+
+    public final long toUnsignedLong(int i) {
+        return ((long) i) & 4294967295L;
+    }
+
+    @Override // com.google.crypto.tink.KeysetWriter
+    public void write(Keyset keyset) throws IOException {
+        try {
+            try {
+                OutputStream outputStream = this.outputStream;
+                String string = toJson(keyset).toString();
+                Charset charset = UTF_8;
+                outputStream.write(string.getBytes(charset));
+                this.outputStream.write(System.lineSeparator().getBytes(charset));
+                this.outputStream.close();
+            } catch (JsonParseException e) {
+                throw new IOException(e);
+            }
+        } catch (Throwable th) {
+            this.outputStream.close();
+            throw th;
+        }
+    }
+
+    @Override // com.google.crypto.tink.KeysetWriter
+    public void write(EncryptedKeyset encryptedKeyset) throws IOException {
+        OutputStream outputStream = this.outputStream;
+        String string = toJson(encryptedKeyset).toString();
+        Charset charset = UTF_8;
+        outputStream.write(string.getBytes(charset));
+        this.outputStream.write(System.lineSeparator().getBytes(charset));
+        this.outputStream.close();
+    }
+
+    public final JsonObject toJson(Keyset keyset) {
+        JsonObject jsonObject = new JsonObject();
+        jsonObject.addProperty("primaryKeyId", Long.valueOf(toUnsignedLong(keyset.getPrimaryKeyId())));
+        JsonArray jsonArray = new JsonArray();
+        Iterator it = keyset.getKeyList().iterator();
+        while (it.hasNext()) {
+            jsonArray.add(toJson((Keyset.Key) it.next()));
+        }
+        jsonObject.add("key", jsonArray);
+        return jsonObject;
+    }
+
+    public final JsonObject toJson(Keyset.Key key) {
+        JsonObject jsonObject = new JsonObject();
+        jsonObject.add("keyData", toJson(key.getKeyData()));
+        jsonObject.addProperty("status", key.getStatus().name());
+        jsonObject.addProperty("keyId", Long.valueOf(toUnsignedLong(key.getKeyId())));
+        jsonObject.addProperty("outputPrefixType", key.getOutputPrefixType().name());
+        return jsonObject;
+    }
+
+    public final JsonObject toJson(KeyData keyData) {
+        JsonObject jsonObject = new JsonObject();
+        jsonObject.addProperty("typeUrl", keyData.getTypeUrl());
+        jsonObject.addProperty(AppMeasurementSdk.ConditionalUserProperty.VALUE, Base64.encode(keyData.getValue().toByteArray()));
+        jsonObject.addProperty("keyMaterialType", keyData.getKeyMaterialType().name());
+        return jsonObject;
+    }
+
+    public final JsonObject toJson(EncryptedKeyset encryptedKeyset) {
+        JsonObject jsonObject = new JsonObject();
+        jsonObject.addProperty("encryptedKeyset", Base64.encode(encryptedKeyset.getEncryptedKeyset().toByteArray()));
+        jsonObject.add("keysetInfo", toJson(encryptedKeyset.getKeysetInfo()));
+        return jsonObject;
+    }
+
+    public final JsonObject toJson(KeysetInfo keysetInfo) {
+        JsonObject jsonObject = new JsonObject();
+        jsonObject.addProperty("primaryKeyId", Long.valueOf(toUnsignedLong(keysetInfo.getPrimaryKeyId())));
+        JsonArray jsonArray = new JsonArray();
+        Iterator it = keysetInfo.getKeyInfoList().iterator();
+        while (it.hasNext()) {
+            jsonArray.add(toJson((KeysetInfo.KeyInfo) it.next()));
+        }
+        jsonObject.add("keyInfo", jsonArray);
+        return jsonObject;
+    }
+
+    public final JsonObject toJson(KeysetInfo.KeyInfo keyInfo) {
+        JsonObject jsonObject = new JsonObject();
+        jsonObject.addProperty("typeUrl", keyInfo.getTypeUrl());
+        jsonObject.addProperty("status", keyInfo.getStatus().name());
+        jsonObject.addProperty("keyId", Long.valueOf(toUnsignedLong(keyInfo.getKeyId())));
+        jsonObject.addProperty("outputPrefixType", keyInfo.getOutputPrefixType().name());
+        return jsonObject;
+    }
+}

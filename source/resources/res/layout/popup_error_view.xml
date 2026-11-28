@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/popup_error_view_0"
+    android:background="@drawable/rectangle_white"
+    android:padding="@dimen/dp_24"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivTummocMascot"
+        android:layout_width="@dimen/dp_50"
+        android:layout_height="@dimen/dp_50"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_error"/>
+    <TextView
+        android:textSize="@dimen/sp_18"
+        android:textColor="@color/colorPrimary"
+        android:gravity="center"
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/dp_10"
+        android:layout_marginTop="@dimen/dp_16"
+        android:layout_marginRight="@dimen/dp_10"
+        android:fontFamily="@font/mazzard_m_medium"
+        android:layout_marginHorizontal="@dimen/dp_10"
+        app:layout_constraintEnd_toEndOf="@+id/ivTummocMascot"
+        app:layout_constraintStart_toStartOf="@+id/ivTummocMascot"
+        app:layout_constraintTop_toBottomOf="@+id/ivTummocMascot"/>
+    <com.google.android.material.button.MaterialButton
+        android:textSize="@dimen/sp_16"
+        android:id="@+id/btnRetry"
+        android:layout_width="@dimen/dp_0"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_16"
+        android:minHeight="@dimen/dp_60"
+        android:text="@string/str_ok"
+        android:textAllCaps="false"
+        android:fontFamily="@font/mazzard_m_regular"
+        app:backgroundTint="@color/lightBlue"
+        app:cornerRadius="@dimen/dp_12"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvTitle"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_gravity="center"
+    android:id="@+id/cvRouteSuggestion"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/dp_16"
+    app:cardCornerRadius="@dimen/dp_16"
+    app:cardUseCompatPadding="false"
+    app:contentPadding="@dimen/dp_8"
+    app:layout_constraintTop_toBottomOf="@+id/appCompatImageView2">
+    <include
+        android:id="@+id/layout_no_internet"
+        layout="@layout/common_no_internet_layout"/>
+</androidx.cardview.widget.CardView>

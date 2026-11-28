@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.AppCompatTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:textSize="@dimen/sp_16"
+    android:textColor="@color/lightBlue"
+    android:id="@+id/tv_cta"
+    android:tag="layout/item_support_cta_text_0"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/dimen_8dp"
+    android:text="@string/watch_video"
+    android:drawablePadding="@dimen/dp_8"
+    android:drawableStart="@drawable/video"
+    android:fontFamily="@font/mazzard_m_medium"/>

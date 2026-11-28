@@ -1,0 +1,100 @@
+package com.google.maps.android.data.geojson;
+
+import com.google.android.gms.maps.model.LatLngBounds;
+import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.gms.maps.model.PolygonOptions;
+import com.google.android.gms.maps.model.PolylineOptions;
+import com.google.maps.android.data.Feature;
+import java.util.Arrays;
+import java.util.Observable;
+import java.util.Observer;
+
+/* JADX INFO: loaded from: classes5.dex */
+public class GeoJsonFeature extends Feature implements Observer {
+    public final LatLngBounds mBoundingBox;
+    public GeoJsonLineStringStyle mLineStringStyle;
+    public GeoJsonPointStyle mPointStyle;
+    public GeoJsonPolygonStyle mPolygonStyle;
+
+    public GeoJsonPointStyle getPointStyle() {
+        return this.mPointStyle;
+    }
+
+    public void setPointStyle(GeoJsonPointStyle geoJsonPointStyle) {
+        if (geoJsonPointStyle == null) {
+            throw new IllegalArgumentException("Point style cannot be null");
+        }
+        GeoJsonPointStyle geoJsonPointStyle2 = this.mPointStyle;
+        if (geoJsonPointStyle2 != null) {
+            geoJsonPointStyle2.deleteObserver(this);
+        }
+        this.mPointStyle = geoJsonPointStyle;
+        geoJsonPointStyle.addObserver(this);
+        checkRedrawFeature(this.mPointStyle);
+    }
+
+    public GeoJsonLineStringStyle getLineStringStyle() {
+        return this.mLineStringStyle;
+    }
+
+    public void setLineStringStyle(GeoJsonLineStringStyle geoJsonLineStringStyle) {
+        if (geoJsonLineStringStyle == null) {
+            throw new IllegalArgumentException("Line string style cannot be null");
+        }
+        GeoJsonLineStringStyle geoJsonLineStringStyle2 = this.mLineStringStyle;
+        if (geoJsonLineStringStyle2 != null) {
+            geoJsonLineStringStyle2.deleteObserver(this);
+        }
+        this.mLineStringStyle = geoJsonLineStringStyle;
+        geoJsonLineStringStyle.addObserver(this);
+        checkRedrawFeature(this.mLineStringStyle);
+    }
+
+    public GeoJsonPolygonStyle getPolygonStyle() {
+        return this.mPolygonStyle;
+    }
+
+    public void setPolygonStyle(GeoJsonPolygonStyle geoJsonPolygonStyle) {
+        if (geoJsonPolygonStyle == null) {
+            throw new IllegalArgumentException("Polygon style cannot be null");
+        }
+        GeoJsonPolygonStyle geoJsonPolygonStyle2 = this.mPolygonStyle;
+        if (geoJsonPolygonStyle2 != null) {
+            geoJsonPolygonStyle2.deleteObserver(this);
+        }
+        this.mPolygonStyle = geoJsonPolygonStyle;
+        geoJsonPolygonStyle.addObserver(this);
+        checkRedrawFeature(this.mPolygonStyle);
+    }
+
+    public PolygonOptions getPolygonOptions() {
+        return this.mPolygonStyle.toPolygonOptions();
+    }
+
+    public MarkerOptions getMarkerOptions() {
+        return this.mPointStyle.toMarkerOptions();
+    }
+
+    public PolylineOptions getPolylineOptions() {
+        return this.mLineStringStyle.toPolylineOptions();
+    }
+
+    public final void checkRedrawFeature(GeoJsonStyle geoJsonStyle) {
+        if (hasGeometry() && Arrays.asList(geoJsonStyle.getGeometryType()).contains(getGeometry().getGeometryType())) {
+            setChanged();
+            notifyObservers();
+        }
+    }
+
+    public String toString() {
+        return "Feature{\n bounding box=" + this.mBoundingBox + ",\n geometry=" + getGeometry() + ",\n point style=" + this.mPointStyle + ",\n line string style=" + this.mLineStringStyle + ",\n polygon style=" + this.mPolygonStyle + ",\n id=" + this.mId + ",\n properties=" + getProperties() + "\n}\n";
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.util.Observer
+    public void update(Observable observable, Object obj) {
+        if (observable instanceof GeoJsonStyle) {
+            checkRedrawFeature((GeoJsonStyle) observable);
+        }
+    }
+}

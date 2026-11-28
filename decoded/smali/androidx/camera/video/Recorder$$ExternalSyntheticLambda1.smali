@@ -1,0 +1,56 @@
+.class public final synthetic Landroidx/camera/video/Recorder$$ExternalSyntheticLambda1;
+.super Ljava/lang/Object;
+.source "R8$$SyntheticClass"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic f$0:Landroidx/camera/video/Recorder;
+
+.field public final synthetic f$2:J
+
+.field public final synthetic f$3:I
+
+.field public final synthetic f$4:Ljava/lang/Throwable;
+
+
+# direct methods
+.method public synthetic constructor <init>(Landroidx/camera/video/Recorder;Landroidx/camera/video/Recorder$RecordingRecord;JILjava/lang/Throwable;)V
+    .locals 0
+
+    .line 0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Landroidx/camera/video/Recorder$$ExternalSyntheticLambda1;->f$0:Landroidx/camera/video/Recorder;
+
+    iput-wide p3, p0, Landroidx/camera/video/Recorder$$ExternalSyntheticLambda1;->f$2:J
+
+    iput p5, p0, Landroidx/camera/video/Recorder$$ExternalSyntheticLambda1;->f$3:I
+
+    iput-object p6, p0, Landroidx/camera/video/Recorder$$ExternalSyntheticLambda1;->f$4:Ljava/lang/Throwable;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 6
+
+    .line 0
+    iget-object v0, p0, Landroidx/camera/video/Recorder$$ExternalSyntheticLambda1;->f$0:Landroidx/camera/video/Recorder;
+
+    iget-wide v2, p0, Landroidx/camera/video/Recorder$$ExternalSyntheticLambda1;->f$2:J
+
+    iget v4, p0, Landroidx/camera/video/Recorder$$ExternalSyntheticLambda1;->f$3:I
+
+    iget-object v5, p0, Landroidx/camera/video/Recorder$$ExternalSyntheticLambda1;->f$4:Ljava/lang/Throwable;
+
+    const/4 v1, 0x0
+
+    invoke-static/range {v0 .. v5}, Landroidx/camera/video/Recorder;->$r8$lambda$POGuCysgurZqxz8OP12GO4UF8Vg(Landroidx/camera/video/Recorder;Landroidx/camera/video/Recorder$RecordingRecord;JILjava/lang/Throwable;)V
+
+    return-void
+.end method

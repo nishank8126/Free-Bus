@@ -1,0 +1,505 @@
+package com.squareup.okhttp.internal.framed;
+
+import java.io.EOFException;
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.net.SocketTimeoutException;
+import java.util.ArrayList;
+import java.util.List;
+import okio.AsyncTimeout;
+import okio.Buffer;
+import okio.BufferedSource;
+import okio.Sink;
+import okio.Source;
+import okio.Timeout;
+
+/* JADX INFO: loaded from: classes5.dex */
+public final class FramedStream {
+    public long bytesLeftInWriteWindow;
+    public final FramedConnection connection;
+    public final int id;
+    public final List requestHeaders;
+    public List responseHeaders;
+    public final FramedDataSink sink;
+    public final FramedDataSource source;
+    public long unacknowledgedBytesRead = 0;
+    public final StreamTimeout readTimeout = new StreamTimeout();
+    public final StreamTimeout writeTimeout = new StreamTimeout();
+    public ErrorCode errorCode = null;
+
+    public FramedStream(int i, FramedConnection framedConnection, boolean z, boolean z2, List list) {
+        if (framedConnection == null) {
+            throw new NullPointerException("connection == null");
+        }
+        if (list == null) {
+            throw new NullPointerException("requestHeaders == null");
+        }
+        this.id = i;
+        this.connection = framedConnection;
+        this.bytesLeftInWriteWindow = framedConnection.peerSettings.getInitialWindowSize(65536);
+        FramedDataSource framedDataSource = new FramedDataSource(framedConnection.okHttpSettings.getInitialWindowSize(65536));
+        this.source = framedDataSource;
+        FramedDataSink framedDataSink = new FramedDataSink();
+        this.sink = framedDataSink;
+        framedDataSource.finished = z2;
+        framedDataSink.finished = z;
+        this.requestHeaders = list;
+    }
+
+    public int getId() {
+        return this.id;
+    }
+
+    public synchronized boolean isOpen() {
+        try {
+            if (this.errorCode != null) {
+                return false;
+            }
+            if (this.source.finished || this.source.closed) {
+                if ((this.sink.finished || this.sink.closed) && this.responseHeaders != null) {
+                    return false;
+                }
+            }
+            return true;
+        } catch (Throwable th) {
+            throw th;
+        }
+    }
+
+    public boolean isLocallyInitiated() {
+        return this.connection.client == ((this.id & 1) == 1);
+    }
+
+    public synchronized List getResponseHeaders() {
+        List list;
+        try {
+            this.readTimeout.enter();
+            while (this.responseHeaders == null && this.errorCode == null) {
+                try {
+                    waitForIo();
+                } catch (Throwable th) {
+                    this.readTimeout.exitAndThrowIfTimedOut();
+                    throw th;
+                }
+            }
+            this.readTimeout.exitAndThrowIfTimedOut();
+            list = this.responseHeaders;
+            if (list == null) {
+                throw new IOException("stream was reset: " + this.errorCode);
+            }
+        } catch (Throwable th2) {
+            throw th2;
+        }
+        return list;
+    }
+
+    public Timeout readTimeout() {
+        return this.readTimeout;
+    }
+
+    public Timeout writeTimeout() {
+        return this.writeTimeout;
+    }
+
+    public Source getSource() {
+        return this.source;
+    }
+
+    public Sink getSink() {
+        synchronized (this) {
+            try {
+                if (this.responseHeaders == null && !isLocallyInitiated()) {
+                    throw new IllegalStateException("reply before requesting the sink");
+                }
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+        return this.sink;
+    }
+
+    public void close(ErrorCode errorCode) {
+        if (closeInternal(errorCode)) {
+            this.connection.writeSynReset(this.id, errorCode);
+        }
+    }
+
+    public void closeLater(ErrorCode errorCode) {
+        if (closeInternal(errorCode)) {
+            this.connection.writeSynResetLater(this.id, errorCode);
+        }
+    }
+
+    public final boolean closeInternal(ErrorCode errorCode) {
+        synchronized (this) {
+            try {
+                if (this.errorCode != null) {
+                    return false;
+                }
+                if (this.source.finished && this.sink.finished) {
+                    return false;
+                }
+                this.errorCode = errorCode;
+                notifyAll();
+                this.connection.removeStream(this.id);
+                return true;
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+    }
+
+    public void receiveHeaders(List list, HeadersMode headersMode) {
+        ErrorCode errorCode;
+        boolean zIsOpen;
+        synchronized (this) {
+            try {
+                errorCode = null;
+                zIsOpen = true;
+                if (this.responseHeaders == null) {
+                    if (headersMode.failIfHeadersAbsent()) {
+                        errorCode = ErrorCode.PROTOCOL_ERROR;
+                    } else {
+                        this.responseHeaders = list;
+                        zIsOpen = isOpen();
+                        notifyAll();
+                    }
+                } else if (headersMode.failIfHeadersPresent()) {
+                    errorCode = ErrorCode.STREAM_IN_USE;
+                } else {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.addAll(this.responseHeaders);
+                    arrayList.addAll(list);
+                    this.responseHeaders = arrayList;
+                }
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+        if (errorCode != null) {
+            closeLater(errorCode);
+        } else {
+            if (zIsOpen) {
+                return;
+            }
+            this.connection.removeStream(this.id);
+        }
+    }
+
+    public void receiveData(BufferedSource bufferedSource, int i) throws EOFException {
+        this.source.receive(bufferedSource, i);
+    }
+
+    public void receiveFin() {
+        boolean zIsOpen;
+        synchronized (this) {
+            this.source.finished = true;
+            zIsOpen = isOpen();
+            notifyAll();
+        }
+        if (zIsOpen) {
+            return;
+        }
+        this.connection.removeStream(this.id);
+    }
+
+    public synchronized void receiveRstStream(ErrorCode errorCode) {
+        if (this.errorCode == null) {
+            this.errorCode = errorCode;
+            notifyAll();
+        }
+    }
+
+    public final class FramedDataSource implements Source {
+        public boolean closed;
+        public boolean finished;
+        public final long maxByteCount;
+        public final Buffer readBuffer;
+        public final Buffer receiveBuffer;
+
+        public FramedDataSource(long j) {
+            this.receiveBuffer = new Buffer();
+            this.readBuffer = new Buffer();
+            this.maxByteCount = j;
+        }
+
+        @Override // okio.Source
+        public long read(Buffer buffer, long j) {
+            if (j < 0) {
+                throw new IllegalArgumentException("byteCount < 0: " + j);
+            }
+            synchronized (FramedStream.this) {
+                try {
+                    waitUntilReadable();
+                    checkNotClosed();
+                    if (this.readBuffer.size() == 0) {
+                        return -1L;
+                    }
+                    Buffer buffer2 = this.readBuffer;
+                    long j2 = buffer2.read(buffer, Math.min(j, buffer2.size()));
+                    FramedStream framedStream = FramedStream.this;
+                    long j3 = framedStream.unacknowledgedBytesRead + j2;
+                    framedStream.unacknowledgedBytesRead = j3;
+                    if (j3 >= framedStream.connection.okHttpSettings.getInitialWindowSize(65536) / 2) {
+                        FramedStream.this.connection.writeWindowUpdateLater(FramedStream.this.id, FramedStream.this.unacknowledgedBytesRead);
+                        FramedStream.this.unacknowledgedBytesRead = 0L;
+                    }
+                    synchronized (FramedStream.this.connection) {
+                        try {
+                            FramedStream.this.connection.unacknowledgedBytesRead += j2;
+                            if (FramedStream.this.connection.unacknowledgedBytesRead >= FramedStream.this.connection.okHttpSettings.getInitialWindowSize(65536) / 2) {
+                                FramedStream.this.connection.writeWindowUpdateLater(0, FramedStream.this.connection.unacknowledgedBytesRead);
+                                FramedStream.this.connection.unacknowledgedBytesRead = 0L;
+                            }
+                        } catch (Throwable th) {
+                            throw th;
+                        }
+                    }
+                    return j2;
+                } catch (Throwable th2) {
+                    throw th2;
+                }
+            }
+        }
+
+        public final void waitUntilReadable() throws IOException {
+            FramedStream.this.readTimeout.enter();
+            while (this.readBuffer.size() == 0 && !this.finished && !this.closed && FramedStream.this.errorCode == null) {
+                try {
+                    FramedStream.this.waitForIo();
+                } catch (Throwable th) {
+                    FramedStream.this.readTimeout.exitAndThrowIfTimedOut();
+                    throw th;
+                }
+            }
+            FramedStream.this.readTimeout.exitAndThrowIfTimedOut();
+        }
+
+        public void receive(BufferedSource bufferedSource, long j) throws EOFException {
+            boolean z;
+            boolean z2;
+            while (j > 0) {
+                synchronized (FramedStream.this) {
+                    z = this.finished;
+                    z2 = this.readBuffer.size() + j > this.maxByteCount;
+                }
+                if (z2) {
+                    bufferedSource.skip(j);
+                    FramedStream.this.closeLater(ErrorCode.FLOW_CONTROL_ERROR);
+                    return;
+                }
+                if (z) {
+                    bufferedSource.skip(j);
+                    return;
+                }
+                long j2 = bufferedSource.read(this.receiveBuffer, j);
+                if (j2 == -1) {
+                    throw new EOFException();
+                }
+                j -= j2;
+                synchronized (FramedStream.this) {
+                    try {
+                        boolean z3 = this.readBuffer.size() == 0;
+                        this.readBuffer.writeAll(this.receiveBuffer);
+                        if (z3) {
+                            FramedStream.this.notifyAll();
+                        }
+                    } catch (Throwable th) {
+                        throw th;
+                    }
+                }
+            }
+        }
+
+        @Override // okio.Source
+        public Timeout timeout() {
+            return FramedStream.this.readTimeout;
+        }
+
+        @Override // okio.Source, java.io.Closeable, java.lang.AutoCloseable
+        public void close() {
+            synchronized (FramedStream.this) {
+                this.closed = true;
+                this.readBuffer.clear();
+                FramedStream.this.notifyAll();
+            }
+            FramedStream.this.cancelStreamIfNecessary();
+        }
+
+        public final void checkNotClosed() throws IOException {
+            if (!this.closed) {
+                if (FramedStream.this.errorCode == null) {
+                    return;
+                }
+                throw new IOException("stream was reset: " + FramedStream.this.errorCode);
+            }
+            throw new IOException("stream closed");
+        }
+    }
+
+    public final void cancelStreamIfNecessary() {
+        boolean z;
+        boolean zIsOpen;
+        synchronized (this) {
+            try {
+                z = !this.source.finished && this.source.closed && (this.sink.finished || this.sink.closed);
+                zIsOpen = isOpen();
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+        if (z) {
+            close(ErrorCode.CANCEL);
+        } else {
+            if (zIsOpen) {
+                return;
+            }
+            this.connection.removeStream(this.id);
+        }
+    }
+
+    public final class FramedDataSink implements Sink {
+        public boolean closed;
+        public boolean finished;
+        public final Buffer sendBuffer = new Buffer();
+
+        public FramedDataSink() {
+        }
+
+        @Override // okio.Sink
+        public void write(Buffer buffer, long j) throws IOException {
+            this.sendBuffer.write(buffer, j);
+            while (this.sendBuffer.size() >= 16384) {
+                emitDataFrame(false);
+            }
+        }
+
+        public final void emitDataFrame(boolean z) throws IOException {
+            long jMin;
+            FramedStream framedStream;
+            synchronized (FramedStream.this) {
+                FramedStream.this.writeTimeout.enter();
+                while (true) {
+                    try {
+                        FramedStream framedStream2 = FramedStream.this;
+                        if (framedStream2.bytesLeftInWriteWindow > 0 || this.finished || this.closed || framedStream2.errorCode != null) {
+                            break;
+                        } else {
+                            FramedStream.this.waitForIo();
+                        }
+                    } catch (Throwable th) {
+                        FramedStream.this.writeTimeout.exitAndThrowIfTimedOut();
+                        throw th;
+                    }
+                }
+                FramedStream.this.writeTimeout.exitAndThrowIfTimedOut();
+                FramedStream.this.checkOutNotClosed();
+                jMin = Math.min(FramedStream.this.bytesLeftInWriteWindow, this.sendBuffer.size());
+                framedStream = FramedStream.this;
+                framedStream.bytesLeftInWriteWindow -= jMin;
+            }
+            framedStream.writeTimeout.enter();
+            try {
+                FramedStream.this.connection.writeData(FramedStream.this.id, z && jMin == this.sendBuffer.size(), this.sendBuffer, jMin);
+            } finally {
+                FramedStream.this.writeTimeout.exitAndThrowIfTimedOut();
+            }
+        }
+
+        @Override // okio.Sink, java.io.Flushable
+        public void flush() throws IOException {
+            synchronized (FramedStream.this) {
+                FramedStream.this.checkOutNotClosed();
+            }
+            while (this.sendBuffer.size() > 0) {
+                emitDataFrame(false);
+                FramedStream.this.connection.flush();
+            }
+        }
+
+        @Override // okio.Sink
+        public Timeout timeout() {
+            return FramedStream.this.writeTimeout;
+        }
+
+        @Override // okio.Sink, java.io.Closeable, java.lang.AutoCloseable
+        public void close() throws IOException {
+            synchronized (FramedStream.this) {
+                try {
+                    if (this.closed) {
+                        return;
+                    }
+                    if (!FramedStream.this.sink.finished) {
+                        if (this.sendBuffer.size() > 0) {
+                            while (this.sendBuffer.size() > 0) {
+                                emitDataFrame(true);
+                            }
+                        } else {
+                            FramedStream.this.connection.writeData(FramedStream.this.id, true, null, 0L);
+                        }
+                    }
+                    synchronized (FramedStream.this) {
+                        this.closed = true;
+                    }
+                    FramedStream.this.connection.flush();
+                    FramedStream.this.cancelStreamIfNecessary();
+                } catch (Throwable th) {
+                    throw th;
+                }
+            }
+        }
+    }
+
+    public void addBytesToWriteWindow(long j) {
+        this.bytesLeftInWriteWindow += j;
+        if (j > 0) {
+            notifyAll();
+        }
+    }
+
+    public final void checkOutNotClosed() throws IOException {
+        if (!this.sink.closed) {
+            if (this.sink.finished) {
+                throw new IOException("stream finished");
+            }
+            if (this.errorCode == null) {
+                return;
+            }
+            throw new IOException("stream was reset: " + this.errorCode);
+        }
+        throw new IOException("stream closed");
+    }
+
+    public final void waitForIo() throws InterruptedIOException {
+        try {
+            wait();
+        } catch (InterruptedException unused) {
+            throw new InterruptedIOException();
+        }
+    }
+
+    public class StreamTimeout extends AsyncTimeout {
+        public StreamTimeout() {
+        }
+
+        @Override // okio.AsyncTimeout
+        public void timedOut() {
+            FramedStream.this.closeLater(ErrorCode.CANCEL);
+        }
+
+        @Override // okio.AsyncTimeout
+        public IOException newTimeoutException(IOException iOException) {
+            SocketTimeoutException socketTimeoutException = new SocketTimeoutException("timeout");
+            if (iOException != null) {
+                socketTimeoutException.initCause(iOException);
+            }
+            return socketTimeoutException;
+        }
+
+        public void exitAndThrowIfTimedOut() throws IOException {
+            if (exit()) {
+                throw newTimeoutException(null);
+            }
+        }
+    }
+}

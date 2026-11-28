@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nav_book_metro" app:startDestination="@id/BookMetroTicketFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="@string/book_ticket" android:name="org.transhelp.bykerr.uiRevamp.ui.fragments.dmrc.BookMetroTicketFragment" android:id="@id/BookMetroTicketFragment">
+        <action android:id="@id/action_BookMetroTicketFragment_to_SearchMetroStationFragment" app:destination="@id/SearchMetroStationFragment" app:enterAnim="@anim/slide_in_left" app:exitAnim="@anim/slide_out_right" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+    <fragment android:label="@string/select_metro_station" android:name="org.transhelp.bykerr.uiRevamp.ui.fragments.dmrc.SearchMetroStationFragment" android:id="@id/SearchMetroStationFragment">
+        <action android:id="@id/action_SearchMetroStationFragment_to_BookMetroTicketFragment" app:destination="@id/BookMetroTicketFragment" app:enterAnim="@anim/slide_in_left" app:exitAnim="@anim/slide_out_right" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+</navigation>

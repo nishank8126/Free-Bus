@@ -1,0 +1,23 @@
+package org.apache.commons.collections4;
+
+import java.util.Collection;
+import java.util.List;
+
+/* JADX INFO: loaded from: classes6.dex */
+public interface ListValuedMap<K, V> extends MultiValuedMap<K, V> {
+    @Override // org.apache.commons.collections4.MultiValuedMap
+    /* bridge */ /* synthetic */ Collection get(Object obj);
+
+    @Override // org.apache.commons.collections4.MultiValuedMap
+    List<V> get(K k);
+
+    @Override // org.apache.commons.collections4.MultiValuedMap
+    /* bridge */ /* synthetic */ Collection remove(Object obj);
+
+    @Override // org.apache.commons.collections4.MultiValuedMap
+    List<V> remove(Object obj);
+
+    /* JADX INFO: renamed from: org.apache.commons.collections4.ListValuedMap$-CC, reason: invalid class name */
+    public abstract /* synthetic */ class CC {
+    }
+}

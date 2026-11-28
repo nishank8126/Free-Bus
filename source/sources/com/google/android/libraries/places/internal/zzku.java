@@ -1,0 +1,24 @@
+package com.google.android.libraries.places.internal;
+
+import com.google.android.gms.common.api.Status;
+import com.google.android.libraries.places.api.model.AutocompletePrediction;
+import com.google.android.libraries.places.api.model.Place;
+import com.google.auto.value.AutoValue;
+import java.util.List;
+
+/* JADX INFO: compiled from: com.google.android.libraries.places:places@@3.5.0 */
+/* JADX INFO: loaded from: classes5.dex */
+@AutoValue.Builder
+public abstract class zzku {
+    public abstract zzku zza(Place place);
+
+    public abstract zzku zzb(AutocompletePrediction autocompletePrediction);
+
+    public abstract zzku zzc(List list);
+
+    public abstract zzku zzd(String str);
+
+    public abstract zzku zze(Status status);
+
+    public abstract zzkv zzf();
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nav_graph_book_bus_ticket" app:startDestination="@id/bookBusTicketByRouteFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="@string/book_bus_tickets" android:name="org.transhelp.bykerr.uiRevamp.ui.fragments.busticket.BookBusTicketByRouteFragment" android:id="@id/bookBusTicketByRouteFragment">
+        <action android:id="@id/action_searchBusByRouteTicketFragment_to_searchRouteStopFragment" app:destination="@id/searchRouteStopFragment" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+        <action android:id="@id/action_searchBusByRouteTicketFragment_to_searchBusStopFragment" app:destination="@id/searchBusStopFragment" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+        <action android:id="@id/action_searchBusByRouteFragment_to_searchByStopFragment" app:destination="@id/bookByStopFragment" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+        <action android:id="@id/action_bookBusTicketByRoute_to_bookBusTicketByRouteFragmentPreview" app:destination="@id/bookBusTicketByRoutePreview" />
+    </fragment>
+    <fragment android:label="@string/select_bus_route" android:name="org.transhelp.bykerr.uiRevamp.ui.fragments.busticket.SearchBusRouteFragment" android:id="@id/searchRouteStopFragment">
+        <action android:id="@id/action_searchRouteStopFragment_to_searchBusByRouteTicketFragment" app:destination="@id/bookBusTicketByRouteFragment" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+        <action android:id="@id/action_searchRouteStopFragment_to_searchBusByRouteTicketPreview" app:destination="@id/bookBusTicketByRouteFragment" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+        <action android:id="@id/action_searchRouteStopFragment_to_searchBusStopFragment" app:destination="@id/searchBusStopFragment" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+        <action android:id="@id/action_searchRouteStopFragment_to_selectBusStopTicketFragment" app:destination="@id/selectBusStopFragment" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+    </fragment>
+    <fragment android:label="@string/select_stop_first" android:name="org.transhelp.bykerr.uiRevamp.ui.fragments.busticket.SearchBusStopFragment" android:id="@id/searchBusStopFragment">
+        <action android:id="@id/action_searchBusStopFragment_to_searchBusByRouteTicketFragment" app:destination="@id/bookBusTicketByRouteFragment" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+        <action android:id="@id/action_searchBusStopFragment_to_searchRouteStopFragment" app:destination="@id/searchRouteStopFragment" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+        <action android:id="@id/action_searchBusStopFragment_to_searchBusByRouteTicket" app:destination="@id/bookBusTicketByRouteFragment" app:enterAnim="@anim/anim_pop_enter" app:exitAnim="@anim/anim_pop_exit" app:popEnterAnim="@anim/anim_enter" app:popExitAnim="@anim/anim_exit" />
+        <action android:id="@id/action_searchBusStopFragment_to_searchBusByRouteTicketPreview" app:destination="@id/bookBusTicketByRoutePreview" app:enterAnim="@anim/anim_pop_enter" app:exitAnim="@anim/anim_pop_exit" app:popEnterAnim="@anim/anim_enter" app:popExitAnim="@anim/anim_exit" />
+    </fragment>
+    <fragment android:label="@string/book_bus_tickets" android:name="org.transhelp.bykerr.uiRevamp.ui.fragments.busticket.BookBusTicketByStopFragment" android:id="@id/bookByStopFragment">
+        <action android:id="@id/action_searchByStopFragment_to_searchBusByRouteTicketFragment" app:destination="@id/bookBusTicketByRouteFragment" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+        <action android:id="@id/action_searchByStopFragment_to_selectBusServiceTypeFragment" app:destination="@id/selectBusServiceType" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+        <action android:id="@id/action_searchByStopFragment_to_selectBusStopFragment" app:destination="@id/selectBusStopFragment" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+    </fragment>
+    <fragment android:label="@string/book_bus_tickets" android:name="org.transhelp.bykerr.uiRevamp.ui.fragments.busticket.BookBusTicketByRoutePreviewFragment" android:id="@id/bookBusTicketByRoutePreview">
+        <action android:id="@id/action_bookBusTicketByRoutePreview_to_searchRouteStopFragment" app:destination="@id/searchRouteStopFragment" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+        <action android:id="@id/action_bookBusTicketByRoutePreview_to_searchBusStopFragment" app:destination="@id/searchBusStopFragment" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+        <action android:id="@id/action_bookBusTicketByRoutePreview_to_bookBusTicketByRouteFragment" app:destination="@id/bookBusTicketByRouteFragment" />
+        <action android:id="@id/action_bookBusTicketByRoutePreview_to_bookByStopFragment" app:destination="@id/bookByStopFragment" app:enterAnim="@anim/anim_pop_enter" app:exitAnim="@anim/anim_pop_exit" app:popEnterAnim="@anim/anim_enter" app:popExitAnim="@anim/anim_exit" />
+    </fragment>
+    <fragment android:name="org.transhelp.bykerr.uiRevamp.ui.fragments.busticket.PassengerSelectionBottomSheetFragment" android:id="@id/selectPassengerType" />
+    <fragment android:label="@string/select_service_type" android:name="org.transhelp.bykerr.uiRevamp.ui.fragments.busticket.SelectBusServiceTypeFragment" android:id="@id/selectBusServiceType">
+        <action android:id="@id/action_selectBusServiceType_to_bookBusTicketByStop" app:destination="@id/bookByStopFragment" app:enterAnim="@anim/anim_pop_enter" app:exitAnim="@anim/anim_pop_exit" app:popEnterAnim="@anim/anim_enter" app:popExitAnim="@anim/anim_exit" />
+        <action android:id="@id/back_action_selectBusServiceType_to_selectBusStopFragment" app:destination="@id/selectBusStopFragment" app:enterAnim="@anim/anim_pop_enter" app:exitAnim="@anim/anim_pop_exit" app:popEnterAnim="@anim/anim_enter" app:popExitAnim="@anim/anim_exit" />
+    </fragment>
+    <fragment android:label="@string/select_stop_first" android:name="org.transhelp.bykerr.uiRevamp.ui.fragments.busticket.SelectBusStopTicketFragment" android:id="@id/selectBusStopFragment">
+        <action android:id="@id/action_selectBusStopFragment_to_selectBusServiceTypeFragment" app:destination="@id/selectBusServiceType" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+        <action android:id="@id/action_selectBusStopFragment_to_searchBusByRouteTicketFragment" app:destination="@id/bookBusTicketByRouteFragment" app:enterAnim="@anim/anim_enter" app:exitAnim="@anim/anim_exit" app:popEnterAnim="@anim/anim_pop_enter" app:popExitAnim="@anim/anim_pop_exit" />
+    </fragment>
+</navigation>

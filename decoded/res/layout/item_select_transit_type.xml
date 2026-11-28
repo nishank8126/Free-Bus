@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@color/colorWhite" android:paddingLeft="@dimen/dp_5" android:paddingTop="@dimen/dp_8" android:paddingRight="@dimen/dp_5" android:paddingBottom="@dimen/dp_8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/dp_5" android:paddingVertical="@dimen/dp_8" app:layout_constraintDimensionRatio="1:1"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_transit" android:background="@drawable/shape_green_rounded_transit" android:layout_width="wrap_content" android:layout_height="@dimen/dp_70" android:minWidth="@dimen/dp_50" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/ivTransit" android:layout_width="@dimen/dp_16" android:layout_height="@dimen/dp_16" />
+        <androidx.appcompat.widget.AppCompatTextView android:textSize="@dimen/sp_14" android:textColor="@color/darkBlue" android:id="@id/tvTransit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:fontFamily="@font/mazzard_m_medium" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/ivTransit" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,11 @@
+.class public final Landroidx/compose/material/icons/IconsKt;
+.super Ljava/lang/Object;
+.source "Icons.kt"
+
+
+# annotations
+.annotation runtime Lkotlin/Metadata;
+.end annotation
+
+.annotation build Lkotlin/jvm/internal/SourceDebugExtension;
+.end annotation

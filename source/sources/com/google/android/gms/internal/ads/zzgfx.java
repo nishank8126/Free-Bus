@@ -1,0 +1,13 @@
+package com.google.android.gms.internal.ads;
+
+import java.security.GeneralSecurityException;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads@@23.5.0 */
+/* JADX INFO: loaded from: classes4.dex */
+public interface zzgfx {
+    zzgua zza(zzgxp zzgxpVar) throws GeneralSecurityException;
+
+    Class zzb();
+
+    Object zzc(zzgxp zzgxpVar) throws GeneralSecurityException;
+}

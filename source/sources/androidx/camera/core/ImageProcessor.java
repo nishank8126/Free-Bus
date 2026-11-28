@@ -1,0 +1,23 @@
+package androidx.camera.core;
+
+import androidx.annotation.RestrictTo;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+/* JADX INFO: loaded from: classes.dex */
+public interface ImageProcessor {
+
+    @Retention(RetentionPolicy.SOURCE)
+    @RestrictTo
+    public @interface OutputFormats {
+    }
+
+    public interface Request {
+    }
+
+    public interface Response {
+        ImageProxy getOutputImage();
+    }
+
+    Response process(Request request);
+}

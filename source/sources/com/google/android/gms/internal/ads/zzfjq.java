@@ -1,0 +1,55 @@
+package com.google.android.gms.internal.ads;
+
+import java.util.Set;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads@@23.5.0 */
+/* JADX INFO: loaded from: classes4.dex */
+final class zzfjq extends zzdcc implements zzfjk {
+    public zzfjq(Set set) {
+        super(set);
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzfjk
+    public final void zza(final zzfix zzfixVar) {
+        zzq(new zzdcb() { // from class: com.google.android.gms.internal.ads.zzfjo
+            @Override // com.google.android.gms.internal.ads.zzdcb
+            public final void zza(Object obj) {
+                zzfix zzfixVar2 = zzfixVar;
+                ((zzfjs) obj).zzdC((zzfjl) zzfixVar2.zza(), zzfixVar2.zzb());
+            }
+        });
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzfjk
+    public final void zzb(final zzfix zzfixVar, final Throwable th) {
+        zzq(new zzdcb() { // from class: com.google.android.gms.internal.ads.zzfjm
+            @Override // com.google.android.gms.internal.ads.zzdcb
+            public final void zza(Object obj) {
+                zzfix zzfixVar2 = zzfixVar;
+                ((zzfjs) obj).zzdD((zzfjl) zzfixVar2.zza(), zzfixVar2.zzb(), th);
+            }
+        });
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzfjk
+    public final void zzc(final zzfix zzfixVar) {
+        zzq(new zzdcb() { // from class: com.google.android.gms.internal.ads.zzfjp
+            @Override // com.google.android.gms.internal.ads.zzdcb
+            public final void zza(Object obj) {
+                zzfix zzfixVar2 = zzfixVar;
+                ((zzfjs) obj).zzdE((zzfjl) zzfixVar2.zza(), zzfixVar2.zzb());
+            }
+        });
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzfjk
+    public final void zzd(final zzfix zzfixVar) {
+        zzq(new zzdcb() { // from class: com.google.android.gms.internal.ads.zzfjn
+            @Override // com.google.android.gms.internal.ads.zzdcb
+            public final void zza(Object obj) {
+                zzfix zzfixVar2 = zzfixVar;
+                ((zzfjs) obj).zzd((zzfjl) zzfixVar2.zza(), zzfixVar2.zzb());
+            }
+        });
+    }
+}

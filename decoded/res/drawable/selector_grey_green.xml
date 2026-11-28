@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/green" />
+                    <corners android:radius="@dimen/dp_8" />
+                    <stroke android:width="@dimen/dp_1" android:color="@color/colorGrey75" />
+                </shape>
+            </item>
+            <item android:drawable="@drawable/ic_tick_selected" />
+        </layer-list>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/colorWhite" />
+            <corners android:radius="@dimen/dp_8" />
+            <stroke android:width="@dimen/dp_1" android:color="@color/colorGrey75" />
+        </shape>
+    </item>
+</selector>

@@ -1,0 +1,178 @@
+package io.reactivex.rxjava3.internal.operators.mixed;
+
+import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import io.reactivex.rxjava3.core.Completable;
+import io.reactivex.rxjava3.core.CompletableObserver;
+import io.reactivex.rxjava3.core.CompletableSource;
+import io.reactivex.rxjava3.core.Observable;
+import io.reactivex.rxjava3.core.Observer;
+import io.reactivex.rxjava3.disposables.Disposable;
+import io.reactivex.rxjava3.exceptions.Exceptions;
+import io.reactivex.rxjava3.functions.Function;
+import io.reactivex.rxjava3.internal.disposables.DisposableHelper;
+import io.reactivex.rxjava3.internal.util.AtomicThrowable;
+import io.reactivex.rxjava3.plugins.RxJavaPlugins;
+import j$.util.Objects;
+import java.util.concurrent.atomic.AtomicReference;
+
+/* JADX INFO: loaded from: classes6.dex */
+public final class ObservableSwitchMapCompletable<T> extends Completable {
+    public final boolean delayErrors;
+    public final Function mapper;
+    public final Observable source;
+
+    @Override // io.reactivex.rxjava3.core.Completable
+    public void subscribeActual(CompletableObserver completableObserver) {
+        if (ScalarXMapZHelper.tryAsCompletable(this.source, this.mapper, completableObserver)) {
+            return;
+        }
+        this.source.subscribe(new SwitchMapCompletableObserver(completableObserver, this.mapper, this.delayErrors));
+    }
+
+    public static final class SwitchMapCompletableObserver implements Observer, Disposable {
+        public static final SwitchMapInnerObserver INNER_DISPOSED = new SwitchMapInnerObserver(null);
+        public final boolean delayErrors;
+        public volatile boolean done;
+        public final CompletableObserver downstream;
+        public final AtomicThrowable errors = new AtomicThrowable();
+        public final AtomicReference inner = new AtomicReference();
+        public final Function mapper;
+        public Disposable upstream;
+
+        public SwitchMapCompletableObserver(CompletableObserver completableObserver, Function function, boolean z) {
+            this.downstream = completableObserver;
+            this.mapper = function;
+            this.delayErrors = z;
+        }
+
+        @Override // io.reactivex.rxjava3.core.Observer
+        public void onSubscribe(Disposable disposable) {
+            if (DisposableHelper.validate(this.upstream, disposable)) {
+                this.upstream = disposable;
+                this.downstream.onSubscribe(this);
+            }
+        }
+
+        @Override // io.reactivex.rxjava3.core.Observer
+        public void onNext(Object obj) {
+            SwitchMapInnerObserver switchMapInnerObserver;
+            try {
+                Object objApply = this.mapper.apply(obj);
+                Objects.requireNonNull(objApply, "The mapper returned a null CompletableSource");
+                CompletableSource completableSource = (CompletableSource) objApply;
+                SwitchMapInnerObserver switchMapInnerObserver2 = new SwitchMapInnerObserver(this);
+                do {
+                    switchMapInnerObserver = (SwitchMapInnerObserver) this.inner.get();
+                    if (switchMapInnerObserver == INNER_DISPOSED) {
+                        return;
+                    }
+                } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m(this.inner, switchMapInnerObserver, switchMapInnerObserver2));
+                if (switchMapInnerObserver != null) {
+                    switchMapInnerObserver.dispose();
+                }
+                completableSource.subscribe(switchMapInnerObserver2);
+            } catch (Throwable th) {
+                Exceptions.throwIfFatal(th);
+                this.upstream.dispose();
+                onError(th);
+            }
+        }
+
+        @Override // io.reactivex.rxjava3.core.Observer
+        public void onError(Throwable th) {
+            if (this.errors.tryAddThrowableOrReport(th)) {
+                if (this.delayErrors) {
+                    onComplete();
+                } else {
+                    disposeInner();
+                    this.errors.tryTerminateConsumer(this.downstream);
+                }
+            }
+        }
+
+        @Override // io.reactivex.rxjava3.core.Observer
+        public void onComplete() {
+            this.done = true;
+            if (this.inner.get() == null) {
+                this.errors.tryTerminateConsumer(this.downstream);
+            }
+        }
+
+        public void disposeInner() {
+            AtomicReference atomicReference = this.inner;
+            SwitchMapInnerObserver switchMapInnerObserver = INNER_DISPOSED;
+            SwitchMapInnerObserver switchMapInnerObserver2 = (SwitchMapInnerObserver) atomicReference.getAndSet(switchMapInnerObserver);
+            if (switchMapInnerObserver2 == null || switchMapInnerObserver2 == switchMapInnerObserver) {
+                return;
+            }
+            switchMapInnerObserver2.dispose();
+        }
+
+        @Override // io.reactivex.rxjava3.disposables.Disposable
+        public void dispose() {
+            this.upstream.dispose();
+            disposeInner();
+            this.errors.tryTerminateAndReport();
+        }
+
+        @Override // io.reactivex.rxjava3.disposables.Disposable
+        public boolean isDisposed() {
+            return this.inner.get() == INNER_DISPOSED;
+        }
+
+        public void innerError(SwitchMapInnerObserver switchMapInnerObserver, Throwable th) {
+            if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m(this.inner, switchMapInnerObserver, null)) {
+                if (this.errors.tryAddThrowableOrReport(th)) {
+                    if (this.delayErrors) {
+                        if (this.done) {
+                            this.errors.tryTerminateConsumer(this.downstream);
+                            return;
+                        }
+                        return;
+                    } else {
+                        this.upstream.dispose();
+                        disposeInner();
+                        this.errors.tryTerminateConsumer(this.downstream);
+                        return;
+                    }
+                }
+                return;
+            }
+            RxJavaPlugins.onError(th);
+        }
+
+        public void innerComplete(SwitchMapInnerObserver switchMapInnerObserver) {
+            if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m(this.inner, switchMapInnerObserver, null) && this.done) {
+                this.errors.tryTerminateConsumer(this.downstream);
+            }
+        }
+
+        public static final class SwitchMapInnerObserver extends AtomicReference<Disposable> implements CompletableObserver {
+            private static final long serialVersionUID = -8003404460084760287L;
+            final SwitchMapCompletableObserver parent;
+
+            public SwitchMapInnerObserver(SwitchMapCompletableObserver switchMapCompletableObserver) {
+                this.parent = switchMapCompletableObserver;
+            }
+
+            @Override // io.reactivex.rxjava3.core.CompletableObserver
+            public void onSubscribe(Disposable disposable) {
+                DisposableHelper.setOnce(this, disposable);
+            }
+
+            @Override // io.reactivex.rxjava3.core.CompletableObserver
+            public void onError(Throwable th) {
+                this.parent.innerError(this, th);
+            }
+
+            @Override // io.reactivex.rxjava3.core.CompletableObserver
+            public void onComplete() {
+                this.parent.innerComplete(this);
+            }
+
+            public void dispose() {
+                DisposableHelper.dispose(this);
+            }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+package androidx.privacysandbox.ads.adservices.measurement;
+
+import android.net.Uri;
+import java.util.List;
+
+/* JADX INFO: compiled from: R8$$SyntheticClass */
+/* JADX INFO: loaded from: classes3.dex */
+public abstract /* synthetic */ class MeasurementManager$Api33Ext5Impl$$ExternalSyntheticApiModelOutline7 {
+    public static /* synthetic */ android.adservices.measurement.WebSourceRegistrationRequest.Builder m(List list, Uri uri) {
+        return new android.adservices.measurement.WebSourceRegistrationRequest.Builder(list, uri);
+    }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/cardview_corner_radius" />
+    <gradient android:startColor="#ffbdeef0" android:endColor="#dcbbe27b" android:angle="0.0" />
+</shape>

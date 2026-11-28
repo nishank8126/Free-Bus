@@ -1,0 +1,103 @@
+package j$.util.stream;
+
+import com.google.android.gms.fido.fido2.api.common.UserVerificationMethods;
+import j$.util.Spliterator;
+import java.util.concurrent.atomic.AtomicLong;
+
+/* JADX INFO: loaded from: classes2.dex */
+public abstract class x7 {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public final Spliterator f617a;
+    public final boolean b;
+    public final int c;
+    public final long d;
+    public final AtomicLong e;
+
+    public abstract Spliterator b(Spliterator spliterator);
+
+    public x7(Spliterator spliterator, long j, long j2) {
+        this.f617a = spliterator;
+        this.b = j2 < 0;
+        this.d = j2 >= 0 ? j2 : 0L;
+        this.c = UserVerificationMethods.USER_VERIFY_PATTERN;
+        this.e = new AtomicLong(j2 >= 0 ? j + j2 : j);
+    }
+
+    public x7(Spliterator spliterator, x7 x7Var) {
+        this.f617a = spliterator;
+        this.b = x7Var.b;
+        this.e = x7Var.e;
+        this.d = x7Var.d;
+        this.c = x7Var.c;
+    }
+
+    public final long a(long j) {
+        long j2;
+        boolean z;
+        long jMin;
+        do {
+            j2 = this.e.get();
+            z = this.b;
+            if (j2 != 0) {
+                jMin = Math.min(j2, j);
+                if (jMin <= 0) {
+                    break;
+                }
+            } else {
+                if (z) {
+                    return j;
+                }
+                return 0L;
+            }
+        } while (!this.e.compareAndSet(j2, j2 - jMin));
+        if (z) {
+            return Math.max(j - jMin, 0L);
+        }
+        long j3 = this.d;
+        return j2 > j3 ? Math.max(jMin - (j2 - j3), 0L) : jMin;
+    }
+
+    public final w7 f() {
+        if (this.e.get() > 0) {
+            return w7.MAYBE_MORE;
+        }
+        return this.b ? w7.UNLIMITED : w7.NO_MORE;
+    }
+
+    public final Spliterator trySplit() {
+        Spliterator spliteratorTrySplit;
+        if (this.e.get() == 0 || (spliteratorTrySplit = this.f617a.trySplit()) == null) {
+            return null;
+        }
+        return b(spliteratorTrySplit);
+    }
+
+    public final long estimateSize() {
+        return this.f617a.estimateSize();
+    }
+
+    public final int characteristics() {
+        return this.f617a.characteristics() & (-16465);
+    }
+
+    /* JADX INFO: renamed from: trySplit, reason: collision with other method in class */
+    public /* bridge */ /* synthetic */ j$.util.l0 m4767trySplit() {
+        return (j$.util.l0) trySplit();
+    }
+
+    /* JADX INFO: renamed from: trySplit, reason: collision with other method in class */
+    public /* bridge */ /* synthetic */ j$.util.f0 m4765trySplit() {
+        return (j$.util.f0) trySplit();
+    }
+
+    /* JADX INFO: renamed from: trySplit, reason: collision with other method in class */
+    public /* bridge */ /* synthetic */ j$.util.i0 m4766trySplit() {
+        return (j$.util.i0) trySplit();
+    }
+
+    /* JADX INFO: renamed from: trySplit, reason: collision with other method in class */
+    public /* bridge */ /* synthetic */ j$.util.c0 m4764trySplit() {
+        return (j$.util.c0) trySplit();
+    }
+}

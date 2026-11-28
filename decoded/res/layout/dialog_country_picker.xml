@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@android:color/white" android:padding="@dimen/dp_16" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_16">
+        <TextView android:textSize="@dimen/sp_18" android:textColor="@color/darkBlue" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/select_country" android:layout_weight="1.0" android:fontFamily="@font/mazzard_m_bold" />
+        <ImageButton android:id="@id/closeButton" android:background="?android:selectableItemBackgroundBorderless" android:padding="@dimen/dp_8" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@drawable/ic_close_dark_blue" />
+    </LinearLayout>
+    <EditText android:id="@id/searchEditText" android:background="@drawable/edittext_background" android:padding="@dimen/dp_12" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_16" android:hint="@string/search_country" android:drawablePadding="@dimen/dp_8" android:drawableStart="@drawable/ic_search" android:fontFamily="@font/mazzard_m_regular" />
+    <ProgressBar android:layout_gravity="center" android:id="@id/progressBar" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+</LinearLayout>

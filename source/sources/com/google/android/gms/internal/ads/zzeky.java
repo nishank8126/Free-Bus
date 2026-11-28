@@ -1,0 +1,34 @@
+package com.google.android.gms.internal.ads;
+
+import android.view.View;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads@@23.5.0 */
+/* JADX INFO: loaded from: classes4.dex */
+final class zzeky implements com.google.android.gms.ads.internal.zzg {
+    final /* synthetic */ zzcao zza;
+    final /* synthetic */ zzfff zzb;
+    final /* synthetic */ zzfet zzc;
+    final /* synthetic */ zzele zzd;
+    final /* synthetic */ zzekz zze;
+
+    public zzeky(zzekz zzekzVar, zzcao zzcaoVar, zzfff zzfffVar, zzfet zzfetVar, zzele zzeleVar) {
+        this.zza = zzcaoVar;
+        this.zzb = zzfffVar;
+        this.zzc = zzfetVar;
+        this.zzd = zzeleVar;
+        this.zze = zzekzVar;
+    }
+
+    @Override // com.google.android.gms.ads.internal.zzg
+    public final void zza(View view) {
+        this.zza.zzc(this.zze.zzd.zza(this.zzb, this.zzc, view, this.zzd));
+    }
+
+    @Override // com.google.android.gms.ads.internal.zzg
+    public final void zzb() {
+    }
+
+    @Override // com.google.android.gms.ads.internal.zzg
+    public final void zzc() {
+    }
+}

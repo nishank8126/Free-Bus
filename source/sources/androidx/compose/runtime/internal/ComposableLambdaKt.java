@@ -1,0 +1,70 @@
+package androidx.compose.runtime.internal;
+
+import androidx.compose.runtime.Composer;
+import androidx.compose.runtime.ComposerKt;
+import androidx.compose.runtime.RecomposeScope;
+import androidx.compose.runtime.RecomposeScopeImpl;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+
+/*  JADX ERROR: Error in decompile pass: KotlinMetadataDecompile
+    java.lang.IllegalArgumentException: Provided Metadata instance does not have metadataVersion in it and therefore is malformed and cannot be read.
+    	at kotlin.metadata.jvm.internal.JvmReadUtils.checkMetadataVersionForRead(JvmReadUtils.kt:79)
+    	at kotlin.metadata.jvm.internal.JvmReadUtils.readMetadataImpl$kotlin_metadata_jvm(JvmReadUtils.kt:46)
+    	at kotlin.metadata.jvm.KotlinClassMetadata$Companion.readLenient(KotlinClassMetadata.kt:418)
+    	at jadx.plugins.kotlin.metadata.utils.KotlinMetadataExtKt.getKotlinClassMetadata(KotlinMetadataExt.kt:68)
+    	at jadx.plugins.kotlin.metadata.utils.KmClassWrapper$Companion.getWrapper(KmClassWrapper.kt:31)
+    	at jadx.plugins.kotlin.metadata.pass.KotlinMetadataDecompilePass.visit(KotlinMetadataDecompilePass.kt:33)
+    */
+/* JADX INFO: compiled from: ComposableLambda.kt */
+/* JADX INFO: loaded from: classes.dex */
+@Metadata
+@SourceDebugExtension
+public final class ComposableLambdaKt {
+    public static final Object lambdaKey = new Object();
+
+    public static final int bitsForSlot(int i, int i2) {
+        return i << (((i2 % 10) * 3) + 1);
+    }
+
+    public static final int sameBits(int i) {
+        return bitsForSlot(1, i);
+    }
+
+    public static final int differentBits(int i) {
+        return bitsForSlot(2, i);
+    }
+
+    public static final boolean replacableWith(RecomposeScope recomposeScope, RecomposeScope recomposeScope2) {
+        if (recomposeScope == null) {
+            return true;
+        }
+        if (!(recomposeScope instanceof RecomposeScopeImpl) || !(recomposeScope2 instanceof RecomposeScopeImpl)) {
+            return false;
+        }
+        RecomposeScopeImpl recomposeScopeImpl = (RecomposeScopeImpl) recomposeScope;
+        return !recomposeScopeImpl.getValid() || Intrinsics.areEqual(recomposeScope, recomposeScope2) || Intrinsics.areEqual(recomposeScopeImpl.getAnchor(), ((RecomposeScopeImpl) recomposeScope2).getAnchor());
+    }
+
+    public static final ComposableLambda composableLambdaInstance(int i, boolean z, Object obj) {
+        return new ComposableLambdaImpl(i, z, obj);
+    }
+
+    public static final ComposableLambda rememberComposableLambda(int i, boolean z, Object obj, Composer composer, int i2) {
+        if (ComposerKt.isTraceInProgress()) {
+            ComposerKt.traceEventStart(-1573003438, i2, -1, "androidx.compose.runtime.internal.rememberComposableLambda (ComposableLambda.kt:1366)");
+        }
+        Object objRememberedValue = composer.rememberedValue();
+        if (objRememberedValue == Composer.Companion.getEmpty()) {
+            objRememberedValue = new ComposableLambdaImpl(i, z, obj);
+            composer.updateRememberedValue(objRememberedValue);
+        }
+        ComposableLambdaImpl composableLambdaImpl = (ComposableLambdaImpl) objRememberedValue;
+        composableLambdaImpl.update(obj);
+        if (ComposerKt.isTraceInProgress()) {
+            ComposerKt.traceEventEnd();
+        }
+        return composableLambdaImpl;
+    }
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.appbar.AppBarLayout android:id="@id/boo" android:background="@color/colorPrimary" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" app:layout_scrollFlags="scroll|exitUntilCollapsed">
+            <FrameLayout android:id="@id/toolbarForPlanMyTripCont" android:paddingLeft="@dimen/dp_4" android:paddingRight="@dimen/dp_4" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/dp_4" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+                <include android:id="@id/toolbarForPlanMyTrip" layout="@layout/layout_outstation_toolbar" />
+            </FrameLayout>
+            <FrameLayout android:id="@id/tabLayoutOnPlanMyTripCont" android:paddingLeft="@dimen/dp_4" android:paddingRight="@dimen/dp_4" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/dp_4" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+                <com.google.android.material.tabs.TabLayout android:id="@id/tabLayoutOnPlanMyTrip" android:layout_width="fill_parent" android:layout_height="@dimen/dp_48" app:tabIndicatorColor="@color/green" app:tabSelectedTextColor="@color/colorWhite" app:tabTextAppearance="@style/MyCustomTextAppearance" app:tabTextColor="@color/colorGreyB6">
+                    <com.google.android.material.tabs.TabItem android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/WithinCity" />
+                    <com.google.android.material.tabs.TabItem android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/Outstation" />
+                </com.google.android.material.tabs.TabLayout>
+            </FrameLayout>
+            <View android:id="@id/divider5" android:background="@color/colorGrey97" android:layout_width="fill_parent" android:layout_height="1.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/viewpagerOnPlanMyTrip" />
+        </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+    <include android:id="@id/common_no_internet_layout" android:visibility="gone" layout="@layout/common_no_internet_layout" />
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <androidx.viewpager2.widget.ViewPager2 android:id="@id/viewpagerOnPlanMyTrip" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

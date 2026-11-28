@@ -1,0 +1,170 @@
+package com.google.common.collect;
+
+import java.util.AbstractCollection;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+
+/* JADX INFO: loaded from: classes5.dex */
+public abstract class AbstractMultimap implements Multimap {
+    public transient Map asMap;
+    public transient Collection entries;
+    public transient Set keySet;
+    public transient Collection values;
+
+    public abstract Map createAsMap();
+
+    public abstract Collection createEntries();
+
+    public abstract Set createKeySet();
+
+    public abstract Collection createValues();
+
+    public abstract Iterator entryIterator();
+
+    @Override // com.google.common.collect.Multimap
+    public boolean isEmpty() {
+        return size() == 0;
+    }
+
+    public boolean containsValue(Object obj) {
+        Iterator it = asMap().values().iterator();
+        while (it.hasNext()) {
+            if (((Collection) it.next()).contains(obj)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // com.google.common.collect.Multimap
+    public boolean containsEntry(Object obj, Object obj2) {
+        Collection collection = (Collection) asMap().get(obj);
+        return collection != null && collection.contains(obj2);
+    }
+
+    @Override // com.google.common.collect.Multimap
+    public boolean remove(Object obj, Object obj2) {
+        Collection collection = (Collection) asMap().get(obj);
+        return collection != null && collection.remove(obj2);
+    }
+
+    @Override // com.google.common.collect.Multimap
+    public Collection entries() {
+        Collection collection = this.entries;
+        if (collection != null) {
+            return collection;
+        }
+        Collection collectionCreateEntries = createEntries();
+        this.entries = collectionCreateEntries;
+        return collectionCreateEntries;
+    }
+
+    public class Entries extends Multimaps.Entries {
+        public Entries() {
+        }
+
+        @Override // com.google.common.collect.Multimaps.Entries
+        public Multimap multimap() {
+            return AbstractMultimap.this;
+        }
+
+        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        public Iterator iterator() {
+            return AbstractMultimap.this.entryIterator();
+        }
+    }
+
+    public class EntrySet extends Entries implements Set {
+        public EntrySet(AbstractMultimap abstractMultimap) {
+            super();
+        }
+
+        @Override // java.util.Collection, java.util.Set
+        public int hashCode() {
+            return Sets.hashCodeImpl(this);
+        }
+
+        @Override // java.util.Collection, java.util.Set
+        public boolean equals(Object obj) {
+            return Sets.equalsImpl(this, obj);
+        }
+    }
+
+    @Override // com.google.common.collect.Multimap
+    public Set keySet() {
+        Set set = this.keySet;
+        if (set != null) {
+            return set;
+        }
+        Set setCreateKeySet = createKeySet();
+        this.keySet = setCreateKeySet;
+        return setCreateKeySet;
+    }
+
+    @Override // com.google.common.collect.Multimap
+    public Collection values() {
+        Collection collection = this.values;
+        if (collection != null) {
+            return collection;
+        }
+        Collection collectionCreateValues = createValues();
+        this.values = collectionCreateValues;
+        return collectionCreateValues;
+    }
+
+    public class Values extends AbstractCollection {
+        public Values() {
+        }
+
+        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        public Iterator iterator() {
+            return AbstractMultimap.this.valueIterator();
+        }
+
+        @Override // java.util.AbstractCollection, java.util.Collection
+        public int size() {
+            return AbstractMultimap.this.size();
+        }
+
+        @Override // java.util.AbstractCollection, java.util.Collection
+        public boolean contains(Object obj) {
+            return AbstractMultimap.this.containsValue(obj);
+        }
+
+        @Override // java.util.AbstractCollection, java.util.Collection
+        public void clear() {
+            AbstractMultimap.this.clear();
+        }
+    }
+
+    public Iterator valueIterator() {
+        return Maps.valueIterator(entries().iterator());
+    }
+
+    @Override // com.google.common.collect.Multimap
+    public Map asMap() {
+        Map map = this.asMap;
+        if (map != null) {
+            return map;
+        }
+        Map mapCreateAsMap = createAsMap();
+        this.asMap = mapCreateAsMap;
+        return mapCreateAsMap;
+    }
+
+    @Override // com.google.common.collect.Multimap
+    public boolean equals(Object obj) {
+        return Multimaps.equalsImpl(this, obj);
+    }
+
+    @Override // com.google.common.collect.Multimap
+    public int hashCode() {
+        return asMap().hashCode();
+    }
+
+    public String toString() {
+        return asMap().toString();
+    }
+}

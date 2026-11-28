@@ -1,0 +1,14 @@
+.class public final Landroidx/test/core/os/Parcelables;
+.super Ljava/lang/Object;
+.source "Parcelables.java"
+
+
+# direct methods
+.method private constructor <init>()V
+    .locals 0
+
+    .line 46
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

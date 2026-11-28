@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:tag="layout/lay_carbon_saved_top_banner_0"
+    android:background="@drawable/bg_carbon_saved_top_banner"
+    android:paddingLeft="@dimen/dp_12"
+    android:paddingTop="@dimen/dp_16"
+    android:paddingRight="@dimen/dp_12"
+    android:paddingBottom="@dimen/dp_16"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/dp_12"
+    android:paddingVertical="@dimen/dp_16">
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/appCompatImageView36"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_leaf_dark"/>
+    <androidx.appcompat.widget.AppCompatTextView
+        android:textSize="@dimen/sp_14"
+        android:textColor="@color/ticket_validated_dark"
+        android:id="@+id/tv_message"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/mazzard_m_medium"
+        android:layout_marginStart="@dimen/dp_8"
+        android:layout_marginEnd="@dimen/dimen_8dp"
+        app:layout_constraintBottom_toBottomOf="@+id/appCompatImageView36"
+        app:layout_constraintEnd_toStartOf="@+id/iv_action"
+        app:layout_constraintStart_toEndOf="@+id/appCompatImageView36"
+        app:layout_constraintTop_toTopOf="@+id/appCompatImageView36"/>
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/iv_action"
+        android:tag="binding_1"
+        android:layout_width="@dimen/dp_18"
+        android:layout_height="@dimen/dp_18"
+        android:rotation="270"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_arrow_down_24px"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

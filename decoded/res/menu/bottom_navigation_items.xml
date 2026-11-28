@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:icon="@drawable/home_active_new" android:id="@id/action_home" android:title="@string/home" />
+    <item android:icon="@drawable/tummoc_money_inactive_new" android:id="@id/action_wallet" android:title="@string/tummoc_money" />
+    <item android:icon="@drawable/booking_inactive_new" android:id="@id/action_bookings" android:title="@string/bookings" />
+    <item android:icon="@drawable/personal_profile_new" android:id="@id/profile_switch" android:title="@string/personal" />
+</menu>

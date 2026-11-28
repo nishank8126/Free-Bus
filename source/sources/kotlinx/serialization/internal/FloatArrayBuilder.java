@@ -1,0 +1,62 @@
+package kotlinx.serialization.internal;
+
+import java.util.Arrays;
+import kotlin.Metadata;
+import kotlin.PublishedApi;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.ranges.RangesKt___RangesKt;
+
+/*  JADX ERROR: Error in decompile pass: KotlinMetadataDecompile
+    java.lang.IllegalArgumentException: Provided Metadata instance does not have metadataVersion in it and therefore is malformed and cannot be read.
+    	at kotlin.metadata.jvm.internal.JvmReadUtils.checkMetadataVersionForRead(JvmReadUtils.kt:79)
+    	at kotlin.metadata.jvm.internal.JvmReadUtils.readMetadataImpl$kotlin_metadata_jvm(JvmReadUtils.kt:46)
+    	at kotlin.metadata.jvm.KotlinClassMetadata$Companion.readLenient(KotlinClassMetadata.kt:418)
+    	at jadx.plugins.kotlin.metadata.utils.KotlinMetadataExtKt.getKotlinClassMetadata(KotlinMetadataExt.kt:68)
+    	at jadx.plugins.kotlin.metadata.utils.KmClassWrapper$Companion.getWrapper(KmClassWrapper.kt:31)
+    	at jadx.plugins.kotlin.metadata.pass.KotlinMetadataDecompilePass.visit(KotlinMetadataDecompilePass.kt:33)
+    */
+/* JADX INFO: compiled from: PrimitiveArraysSerializers.kt */
+/* JADX INFO: loaded from: classes6.dex */
+@Metadata
+@PublishedApi
+public final class FloatArrayBuilder extends PrimitiveArrayBuilder<float[]> {
+    public float[] buffer;
+    public int position;
+
+    public FloatArrayBuilder(float[] bufferWithData) {
+        Intrinsics.checkNotNullParameter(bufferWithData, "bufferWithData");
+        this.buffer = bufferWithData;
+        this.position = bufferWithData.length;
+        ensureCapacity$kotlinx_serialization_core(10);
+    }
+
+    @Override // kotlinx.serialization.internal.PrimitiveArrayBuilder
+    public int getPosition$kotlinx_serialization_core() {
+        return this.position;
+    }
+
+    @Override // kotlinx.serialization.internal.PrimitiveArrayBuilder
+    public void ensureCapacity$kotlinx_serialization_core(int i) {
+        float[] fArr = this.buffer;
+        if (fArr.length < i) {
+            float[] fArrCopyOf = Arrays.copyOf(fArr, RangesKt___RangesKt.coerceAtLeast(i, fArr.length * 2));
+            Intrinsics.checkNotNullExpressionValue(fArrCopyOf, "copyOf(...)");
+            this.buffer = fArrCopyOf;
+        }
+    }
+
+    public final void append$kotlinx_serialization_core(float f) {
+        PrimitiveArrayBuilder.ensureCapacity$kotlinx_serialization_core$default(this, 0, 1, null);
+        float[] fArr = this.buffer;
+        int position$kotlinx_serialization_core = getPosition$kotlinx_serialization_core();
+        this.position = position$kotlinx_serialization_core + 1;
+        fArr[position$kotlinx_serialization_core] = f;
+    }
+
+    @Override // kotlinx.serialization.internal.PrimitiveArrayBuilder
+    public float[] build$kotlinx_serialization_core() {
+        float[] fArrCopyOf = Arrays.copyOf(this.buffer, getPosition$kotlinx_serialization_core());
+        Intrinsics.checkNotNullExpressionValue(fArrCopyOf, "copyOf(...)");
+        return fArrCopyOf;
+    }
+}

@@ -1,0 +1,87 @@
+.class public Landroidx/camera/view/ProcessCameraProviderWrapperImpl;
+.super Ljava/lang/Object;
+.source "ProcessCameraProviderWrapperImpl.java"
+
+# interfaces
+.implements Landroidx/camera/view/ProcessCameraProviderWrapper;
+
+
+# instance fields
+.field public final mProcessCameraProvider:Landroidx/camera/lifecycle/ProcessCameraProvider;
+
+
+# direct methods
+.method public constructor <init>(Landroidx/camera/lifecycle/ProcessCameraProvider;)V
+    .locals 0
+
+    .line 42
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 43
+    iput-object p1, p0, Landroidx/camera/view/ProcessCameraProviderWrapperImpl;->mProcessCameraProvider:Landroidx/camera/lifecycle/ProcessCameraProvider;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public bindToLifecycle(Landroidx/lifecycle/LifecycleOwner;Landroidx/camera/core/CameraSelector;Landroidx/camera/core/UseCaseGroup;)Landroidx/camera/core/Camera;
+    .locals 1
+
+    .line 66
+    iget-object v0, p0, Landroidx/camera/view/ProcessCameraProviderWrapperImpl;->mProcessCameraProvider:Landroidx/camera/lifecycle/ProcessCameraProvider;
+
+    invoke-virtual {v0, p1, p2, p3}, Landroidx/camera/lifecycle/ProcessCameraProvider;->bindToLifecycle(Landroidx/lifecycle/LifecycleOwner;Landroidx/camera/core/CameraSelector;Landroidx/camera/core/UseCaseGroup;)Landroidx/camera/core/Camera;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public getCameraInfo(Landroidx/camera/core/CameraSelector;)Landroidx/camera/core/CameraInfo;
+    .locals 1
+
+    .line 80
+    iget-object v0, p0, Landroidx/camera/view/ProcessCameraProviderWrapperImpl;->mProcessCameraProvider:Landroidx/camera/lifecycle/ProcessCameraProvider;
+
+    invoke-virtual {v0, p1}, Landroidx/camera/lifecycle/ProcessCameraProvider;->getCameraInfo(Landroidx/camera/core/CameraSelector;)Landroidx/camera/core/CameraInfo;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public hasCamera(Landroidx/camera/core/CameraSelector;)Z
+    .locals 1
+
+    .line 49
+    iget-object v0, p0, Landroidx/camera/view/ProcessCameraProviderWrapperImpl;->mProcessCameraProvider:Landroidx/camera/lifecycle/ProcessCameraProvider;
+
+    invoke-virtual {v0, p1}, Landroidx/camera/lifecycle/ProcessCameraProvider;->hasCamera(Landroidx/camera/core/CameraSelector;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public varargs unbind([Landroidx/camera/core/UseCase;)V
+    .locals 1
+
+    .line 54
+    iget-object v0, p0, Landroidx/camera/view/ProcessCameraProviderWrapperImpl;->mProcessCameraProvider:Landroidx/camera/lifecycle/ProcessCameraProvider;
+
+    invoke-virtual {v0, p1}, Landroidx/camera/lifecycle/ProcessCameraProvider;->unbind([Landroidx/camera/core/UseCase;)V
+
+    return-void
+.end method
+
+.method public unbindAll()V
+    .locals 1
+
+    .line 59
+    iget-object v0, p0, Landroidx/camera/view/ProcessCameraProviderWrapperImpl;->mProcessCameraProvider:Landroidx/camera/lifecycle/ProcessCameraProvider;
+
+    invoke-virtual {v0}, Landroidx/camera/lifecycle/ProcessCameraProvider;->unbindAll()V
+
+    return-void
+.end method

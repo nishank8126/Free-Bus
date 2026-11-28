@@ -1,0 +1,44 @@
+.class public final Landroidx/navigation/serialization/InternalAndroidNavType;
+.super Ljava/lang/Object;
+.source "NavTypeConverter.android.kt"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/navigation/serialization/InternalAndroidNavType$EnumListType;,
+        Landroidx/navigation/serialization/InternalAndroidNavType$EnumNullableType;,
+        Landroidx/navigation/serialization/InternalAndroidNavType$SerializableNullableType;
+    }
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+.end annotation
+
+
+# static fields
+.field public static final INSTANCE:Landroidx/navigation/serialization/InternalAndroidNavType;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    .line 0
+    new-instance v0, Landroidx/navigation/serialization/InternalAndroidNavType;
+
+    invoke-direct {v0}, Landroidx/navigation/serialization/InternalAndroidNavType;-><init>()V
+
+    sput-object v0, Landroidx/navigation/serialization/InternalAndroidNavType;->INSTANCE:Landroidx/navigation/serialization/InternalAndroidNavType;
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .locals 0
+
+    .line 69
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

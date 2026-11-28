@@ -1,0 +1,13 @@
+package com.google.android.gms.internal.ads;
+
+import android.os.Handler;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads@@23.5.0 */
+/* JADX INFO: loaded from: classes4.dex */
+public final /* synthetic */ class zzcep {
+    public final /* synthetic */ zzces zza;
+
+    public final zzln[] zza(Handler handler, zzabg zzabgVar, zzpn zzpnVar, zzwu zzwuVar, zztp zztpVar) {
+        return this.zza.zzac(handler, zzabgVar, zzpnVar, zzwuVar, zztpVar);
+    }
+}

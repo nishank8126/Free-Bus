@@ -1,0 +1,27 @@
+package com.google.zxing;
+
+/* JADX INFO: loaded from: classes5.dex */
+public final class FormatException extends ReaderException {
+    public static final FormatException INSTANCE;
+
+    static {
+        FormatException formatException = new FormatException();
+        INSTANCE = formatException;
+        formatException.setStackTrace(ReaderException.NO_TRACE);
+    }
+
+    private FormatException() {
+    }
+
+    public FormatException(Throwable th) {
+        super(th);
+    }
+
+    public static FormatException getFormatInstance() {
+        return ReaderException.isStackTrace ? new FormatException() : INSTANCE;
+    }
+
+    public static FormatException getFormatInstance(Throwable th) {
+        return ReaderException.isStackTrace ? new FormatException(th) : INSTANCE;
+    }
+}

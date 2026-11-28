@@ -1,0 +1,24 @@
+package com.google.android.gms.internal.ads;
+
+import androidx.annotation.Nullable;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads@@23.5.0 */
+/* JADX INFO: loaded from: classes4.dex */
+public final class zzdhe {
+    private final zzdjj zza;
+    private final com.google.android.gms.ads.internal.client.zzbl zzb;
+
+    public zzdhe(zzdjj zzdjjVar, com.google.android.gms.ads.internal.client.zzbl zzblVar) {
+        this.zza = zzdjjVar;
+        this.zzb = zzblVar;
+    }
+
+    @Nullable
+    public final com.google.android.gms.ads.internal.client.zzbl zza() {
+        return this.zzb;
+    }
+
+    public final zzdjj zzb() {
+        return this.zza;
+    }
+}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:paddingLeft="@dimen/dp_8"
+    android:paddingRight="@dimen/dp_8"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/dp_8">
+    <androidx.appcompat.widget.AppCompatTextView
+        android:textSize="@dimen/sp_14"
+        android:textColor="@color/darkBlue"
+        android:id="@+id/tvRouteTypeLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/str_public_transport"
+        android:fontFamily="@font/mazzard_m_medium"
+        app:layout_constraintBottom_toBottomOf="@+id/ivSwitch"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:textAllCaps="true"/>
+    <androidx.appcompat.widget.SwitchCompat
+        android:textSize="@dimen/sp_16"
+        android:textColor="@color/green"
+        android:id="@+id/ivSwitch"
+        android:padding="@dimen/dp_3"
+        android:visibility="visible"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/dp_25"
+        android:thumb="@drawable/switch_selector"
+        android:text="@string/walk"
+        android:fontFamily="@font/mazzard_h_semibold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_refresh"
+        app:switchPadding="@dimen/dp_4"
+        app:track="@drawable/track_selector_small"/>
+    <include
+        android:id="@+id/ll_metro_found"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:elevation="@dimen/dp_10"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvRouteTypeLabel"
+        layout="@layout/layout_metro_found_message"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,36 @@
+.class public final Landroidx/compose/material/internal/ExposedDropdownMenuPopup_androidKt;
+.super Ljava/lang/Object;
+.source "ExposedDropdownMenuPopup.android.kt"
+
+
+# annotations
+.annotation runtime Lkotlin/Metadata;
+.end annotation
+
+.annotation build Lkotlin/jvm/internal/SourceDebugExtension;
+.end annotation
+
+
+# static fields
+.field public static final LocalPopupTestTag:Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 3
+
+    .line 172
+    sget-object v0, Landroidx/compose/material/internal/ExposedDropdownMenuPopup_androidKt$LocalPopupTestTag$1;->INSTANCE:Landroidx/compose/material/internal/ExposedDropdownMenuPopup_androidKt$LocalPopupTestTag$1;
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    invoke-static {v2, v0, v1, v2}, Landroidx/compose/runtime/CompositionLocalKt;->compositionLocalOf$default(Landroidx/compose/runtime/SnapshotMutationPolicy;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+    move-result-object v0
+
+    sput-object v0, Landroidx/compose/material/internal/ExposedDropdownMenuPopup_androidKt;->LocalPopupTestTag:Landroidx/compose/runtime/ProvidableCompositionLocal;
+
+    return-void
+.end method

@@ -1,0 +1,79 @@
+package androidx.compose.material;
+
+import androidx.compose.animation.BoundsAnimationElement$$ExternalSyntheticBackport0;
+import androidx.compose.foundation.Indication;
+import androidx.compose.foundation.IndicationInstance;
+import androidx.compose.foundation.IndicationNodeFactory;
+import androidx.compose.foundation.interaction.InteractionSource;
+import androidx.compose.runtime.Composer;
+import androidx.compose.ui.graphics.Color;
+import androidx.compose.ui.graphics.ColorProducer;
+import androidx.compose.ui.node.DelegatableNode;
+import androidx.compose.ui.unit.Dp;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: Ripple.kt */
+/* JADX INFO: loaded from: classes.dex */
+public final class RippleNodeFactory implements IndicationNodeFactory {
+    public final boolean bounded;
+    public final long color;
+    public final ColorProducer colorProducer;
+    public final float radius;
+
+    public /* synthetic */ RippleNodeFactory(boolean z, float f, long j, DefaultConstructorMarker defaultConstructorMarker) {
+        this(z, f, j);
+    }
+
+    @Override // androidx.compose.foundation.Indication
+    public /* synthetic */ IndicationInstance rememberUpdatedInstance(InteractionSource interactionSource, Composer composer, int i) {
+        return Indication.CC.$default$rememberUpdatedInstance(this, interactionSource, composer, i);
+    }
+
+    public RippleNodeFactory(boolean z, float f, ColorProducer colorProducer, long j) {
+        this.bounded = z;
+        this.radius = f;
+        this.colorProducer = colorProducer;
+        this.color = j;
+    }
+
+    public RippleNodeFactory(boolean z, float f, long j) {
+        this(z, f, (ColorProducer) null, j);
+    }
+
+    @Override // androidx.compose.foundation.IndicationNodeFactory
+    public DelegatableNode create(InteractionSource interactionSource) {
+        ColorProducer colorProducer = this.colorProducer;
+        if (colorProducer == null) {
+            colorProducer = new ColorProducer() { // from class: androidx.compose.material.RippleNodeFactory$create$colorProducer$1
+                @Override // androidx.compose.ui.graphics.ColorProducer
+                /* JADX INFO: renamed from: invoke-0d7_KjU */
+                public final long mo1183invoke0d7_KjU() {
+                    return this.this$0.color;
+                }
+            };
+        }
+        return new DelegatingThemeAwareRippleNode(interactionSource, this.bounded, this.radius, colorProducer, null);
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof RippleNodeFactory)) {
+            return false;
+        }
+        RippleNodeFactory rippleNodeFactory = (RippleNodeFactory) obj;
+        if (this.bounded == rippleNodeFactory.bounded && Dp.m3742equalsimpl0(this.radius, rippleNodeFactory.radius) && Intrinsics.areEqual(this.colorProducer, rippleNodeFactory.colorProducer)) {
+            return Color.m2283equalsimpl0(this.color, rippleNodeFactory.color);
+        }
+        return false;
+    }
+
+    @Override // androidx.compose.foundation.IndicationNodeFactory
+    public int hashCode() {
+        int iM = ((BoundsAnimationElement$$ExternalSyntheticBackport0.m(this.bounded) * 31) + Dp.m3743hashCodeimpl(this.radius)) * 31;
+        ColorProducer colorProducer = this.colorProducer;
+        return ((iM + (colorProducer != null ? colorProducer.hashCode() : 0)) * 31) + Color.m2289hashCodeimpl(this.color);
+    }
+}

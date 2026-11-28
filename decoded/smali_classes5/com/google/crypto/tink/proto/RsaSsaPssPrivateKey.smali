@@ -1,0 +1,625 @@
+.class public final Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+.super Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite;
+.source "RsaSsaPssPrivateKey.java"
+
+# interfaces
+.implements Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKeyOrBuilder;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey$Builder;
+    }
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite<",
+        "Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;",
+        "Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey$Builder;",
+        ">;",
+        "Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKeyOrBuilder;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final CRT_FIELD_NUMBER:I = 0x8
+
+.field private static final DEFAULT_INSTANCE:Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+
+.field public static final DP_FIELD_NUMBER:I = 0x6
+
+.field public static final DQ_FIELD_NUMBER:I = 0x7
+
+.field public static final D_FIELD_NUMBER:I = 0x3
+
+.field private static volatile PARSER:Lcom/google/crypto/tink/shaded/protobuf/Parser; = null
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lcom/google/crypto/tink/shaded/protobuf/Parser<",
+            "Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public static final PUBLIC_KEY_FIELD_NUMBER:I = 0x2
+
+.field public static final P_FIELD_NUMBER:I = 0x4
+
+.field public static final Q_FIELD_NUMBER:I = 0x5
+
+.field public static final VERSION_FIELD_NUMBER:I = 0x1
+
+
+# instance fields
+.field private crt_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+.field private d_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+.field private dp_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+.field private dq_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+.field private p_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+.field private publicKey_:Lcom/google/crypto/tink/proto/RsaSsaPssPublicKey;
+
+.field private q_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+.field private version_:I
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    .line 955
+    new-instance v0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+
+    invoke-direct {v0}, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;-><init>()V
+
+    .line 958
+    sput-object v0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->DEFAULT_INSTANCE:Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+
+    .line 959
+    const-class v1, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+
+    invoke-static {v1, v0}, Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite;->registerDefaultInstance(Ljava/lang/Class;Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite;)V
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .locals 1
+
+    .line 18
+    invoke-direct {p0}, Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite;-><init>()V
+
+    .line 19
+    sget-object v0, Lcom/google/crypto/tink/shaded/protobuf/ByteString;->EMPTY:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    iput-object v0, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->d_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    .line 20
+    iput-object v0, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->p_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    .line 21
+    iput-object v0, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->q_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    .line 22
+    iput-object v0, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->dp_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    .line 23
+    iput-object v0, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->dq_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    .line 24
+    iput-object v0, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->crt_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    return-void
+.end method
+
+.method public static synthetic access$000()Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+    .locals 1
+
+    .line 13
+    sget-object v0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->DEFAULT_INSTANCE:Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+
+    return-object v0
+.end method
+
+.method public static synthetic access$100(Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;I)V
+    .locals 0
+
+    .line 13
+    invoke-direct {p0, p1}, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->setVersion(I)V
+
+    return-void
+.end method
+
+.method public static synthetic access$1000(Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+    .locals 0
+
+    .line 13
+    invoke-direct {p0, p1}, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->setQ(Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+
+    return-void
+.end method
+
+.method public static synthetic access$1200(Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+    .locals 0
+
+    .line 13
+    invoke-direct {p0, p1}, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->setDp(Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+
+    return-void
+.end method
+
+.method public static synthetic access$1400(Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+    .locals 0
+
+    .line 13
+    invoke-direct {p0, p1}, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->setDq(Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+
+    return-void
+.end method
+
+.method public static synthetic access$1600(Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+    .locals 0
+
+    .line 13
+    invoke-direct {p0, p1}, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->setCrt(Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+
+    return-void
+.end method
+
+.method public static synthetic access$300(Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;Lcom/google/crypto/tink/proto/RsaSsaPssPublicKey;)V
+    .locals 0
+
+    .line 13
+    invoke-virtual {p0, p1}, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->setPublicKey(Lcom/google/crypto/tink/proto/RsaSsaPssPublicKey;)V
+
+    return-void
+.end method
+
+.method public static synthetic access$600(Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+    .locals 0
+
+    .line 13
+    invoke-direct {p0, p1}, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->setD(Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+
+    return-void
+.end method
+
+.method public static synthetic access$800(Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+    .locals 0
+
+    .line 13
+    invoke-direct {p0, p1}, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->setP(Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+
+    return-void
+.end method
+
+.method public static newBuilder()Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey$Builder;
+    .locals 1
+
+    .line 478
+    sget-object v0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->DEFAULT_INSTANCE:Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+
+    invoke-virtual {v0}, Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite;->createBuilder()Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite$Builder;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey$Builder;
+
+    return-object v0
+.end method
+
+.method public static parseFrom(Lcom/google/crypto/tink/shaded/protobuf/ByteString;Lcom/google/crypto/tink/shaded/protobuf/ExtensionRegistryLite;)Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+    .locals 1
+
+    .line 426
+    sget-object v0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->DEFAULT_INSTANCE:Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+
+    invoke-static {v0, p0, p1}, Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite;->parseFrom(Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite;Lcom/google/crypto/tink/shaded/protobuf/ByteString;Lcom/google/crypto/tink/shaded/protobuf/ExtensionRegistryLite;)Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+
+    return-object p0
+.end method
+
+.method private setCrt(Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+    .locals 0
+
+    .line 385
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 387
+    iput-object p1, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->crt_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    return-void
+.end method
+
+.method private setD(Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+    .locals 0
+
+    .line 157
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 159
+    iput-object p1, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->d_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    return-void
+.end method
+
+.method private setDp(Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+    .locals 0
+
+    .line 295
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 297
+    iput-object p1, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->dp_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    return-void
+.end method
+
+.method private setDq(Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+    .locals 0
+
+    .line 340
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 342
+    iput-object p1, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->dq_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    return-void
+.end method
+
+.method private setP(Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+    .locals 0
+
+    .line 204
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 206
+    iput-object p1, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->p_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    return-void
+.end method
+
+.method private setQ(Lcom/google/crypto/tink/shaded/protobuf/ByteString;)V
+    .locals 0
+
+    .line 250
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 252
+    iput-object p1, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->q_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    return-void
+.end method
+
+.method private setVersion(I)V
+    .locals 0
+
+    .line 50
+    iput p1, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->version_:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final dynamicMethod(Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite$MethodToInvoke;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 1
+
+    .line 899
+    sget-object p2, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey$1;->$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke:[I
+
+    invoke-virtual {p1}, Ljava/lang/Enum;->ordinal()I
+
+    move-result p1
+
+    aget p1, p2, p1
+
+    const/4 p2, 0x1
+
+    const/4 p3, 0x0
+
+    packed-switch p1, :pswitch_data_0
+
+    .line 948
+    new-instance p1, Ljava/lang/UnsupportedOperationException;
+
+    invoke-direct {p1}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    throw p1
+
+    :pswitch_0
+    return-object p3
+
+    .line 942
+    :pswitch_1
+    invoke-static {p2}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+
+    move-result-object p1
+
+    return-object p1
+
+    .line 927
+    :pswitch_2
+    sget-object p1, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->PARSER:Lcom/google/crypto/tink/shaded/protobuf/Parser;
+
+    if-nez p1, :cond_1
+
+    .line 929
+    const-class p2, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+
+    monitor-enter p2
+
+    .line 930
+    :try_start_0
+    sget-object p1, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->PARSER:Lcom/google/crypto/tink/shaded/protobuf/Parser;
+
+    if-nez p1, :cond_0
+
+    .line 932
+    new-instance p1, Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite$DefaultInstanceBasedParser;
+
+    sget-object p3, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->DEFAULT_INSTANCE:Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+
+    invoke-direct {p1, p3}, Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite$DefaultInstanceBasedParser;-><init>(Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite;)V
+
+    .line 935
+    sput-object p1, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->PARSER:Lcom/google/crypto/tink/shaded/protobuf/Parser;
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_1
+
+    .line 937
+    :cond_0
+    :goto_0
+    monitor-exit p2
+
+    return-object p1
+
+    :goto_1
+    monitor-exit p2
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p1
+
+    :cond_1
+    return-object p1
+
+    .line 924
+    :pswitch_3
+    sget-object p1, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->DEFAULT_INSTANCE:Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+
+    return-object p1
+
+    :pswitch_4
+    const/16 p1, 0x8
+
+    .line 907
+    new-array p1, p1, [Ljava/lang/Object;
+
+    const-string p3, "version_"
+
+    const/4 v0, 0x0
+
+    aput-object p3, p1, v0
+
+    const-string p3, "publicKey_"
+
+    aput-object p3, p1, p2
+
+    const-string p2, "d_"
+
+    const/4 p3, 0x2
+
+    aput-object p2, p1, p3
+
+    const-string p2, "p_"
+
+    const/4 p3, 0x3
+
+    aput-object p2, p1, p3
+
+    const-string p2, "q_"
+
+    const/4 p3, 0x4
+
+    aput-object p2, p1, p3
+
+    const-string p2, "dp_"
+
+    const/4 p3, 0x5
+
+    aput-object p2, p1, p3
+
+    const-string p2, "dq_"
+
+    const/4 p3, 0x6
+
+    aput-object p2, p1, p3
+
+    const-string p2, "crt_"
+
+    const/4 p3, 0x7
+
+    aput-object p2, p1, p3
+
+    .line 917
+    const-string p2, "\u0000\u0008\u0000\u0000\u0001\u0008\u0008\u0000\u0000\u0000\u0001\u000b\u0002\t\u0003\n\u0004\n\u0005\n\u0006\n\u0007\n\u0008\n"
+
+    .line 920
+    sget-object p3, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->DEFAULT_INSTANCE:Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+
+    invoke-static {p3, p2, p1}, Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite;->newMessageInfo(Lcom/google/crypto/tink/shaded/protobuf/MessageLite;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    return-object p1
+
+    .line 904
+    :pswitch_5
+    new-instance p1, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey$Builder;
+
+    invoke-direct {p1, p3}, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey$Builder;-><init>(Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey$1;)V
+
+    return-object p1
+
+    .line 901
+    :pswitch_6
+    new-instance p1, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;
+
+    invoke-direct {p1}, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;-><init>()V
+
+    return-object p1
+
+    :pswitch_data_0
+    .packed-switch 0x1
+        :pswitch_6
+        :pswitch_5
+        :pswitch_4
+        :pswitch_3
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
+.end method
+
+.method public getCrt()Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+    .locals 1
+
+    .line 372
+    iget-object v0, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->crt_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    return-object v0
+.end method
+
+.method public getD()Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+    .locals 1
+
+    .line 144
+    iget-object v0, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->d_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    return-object v0
+.end method
+
+.method public bridge synthetic getDefaultInstanceForType()Lcom/google/crypto/tink/shaded/protobuf/MessageLite;
+    .locals 1
+
+    .line 13
+    invoke-super {p0}, Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite;->getDefaultInstanceForType()Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public getDp()Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+    .locals 1
+
+    .line 282
+    iget-object v0, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->dp_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    return-object v0
+.end method
+
+.method public getDq()Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+    .locals 1
+
+    .line 327
+    iget-object v0, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->dq_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    return-object v0
+.end method
+
+.method public getP()Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+    .locals 1
+
+    .line 190
+    iget-object v0, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->p_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    return-object v0
+.end method
+
+.method public getPublicKey()Lcom/google/crypto/tink/proto/RsaSsaPssPublicKey;
+    .locals 1
+
+    .line 86
+    iget-object v0, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->publicKey_:Lcom/google/crypto/tink/proto/RsaSsaPssPublicKey;
+
+    if-nez v0, :cond_0
+
+    invoke-static {}, Lcom/google/crypto/tink/proto/RsaSsaPssPublicKey;->getDefaultInstance()Lcom/google/crypto/tink/proto/RsaSsaPssPublicKey;
+
+    move-result-object v0
+
+    :cond_0
+    return-object v0
+.end method
+
+.method public getQ()Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+    .locals 1
+
+    .line 237
+    iget-object v0, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->q_:Lcom/google/crypto/tink/shaded/protobuf/ByteString;
+
+    return-object v0
+.end method
+
+.method public getVersion()I
+    .locals 1
+
+    .line 38
+    iget v0, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->version_:I
+
+    return v0
+.end method
+
+.method public bridge synthetic newBuilderForType()Lcom/google/crypto/tink/shaded/protobuf/MessageLite$Builder;
+    .locals 1
+
+    .line 13
+    invoke-super {p0}, Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite;->newBuilderForType()Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite$Builder;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public final setPublicKey(Lcom/google/crypto/tink/proto/RsaSsaPssPublicKey;)V
+    .locals 0
+
+    .line 96
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 97
+    iput-object p1, p0, Lcom/google/crypto/tink/proto/RsaSsaPssPrivateKey;->publicKey_:Lcom/google/crypto/tink/proto/RsaSsaPssPublicKey;
+
+    return-void
+.end method
+
+.method public bridge synthetic toBuilder()Lcom/google/crypto/tink/shaded/protobuf/MessageLite$Builder;
+    .locals 1
+
+    .line 13
+    invoke-super {p0}, Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite;->toBuilder()Lcom/google/crypto/tink/shaded/protobuf/GeneratedMessageLite$Builder;
+
+    move-result-object v0
+
+    return-object v0
+.end method

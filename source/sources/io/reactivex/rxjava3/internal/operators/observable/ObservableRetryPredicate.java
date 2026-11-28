@@ -1,0 +1,90 @@
+package io.reactivex.rxjava3.internal.operators.observable;
+
+import io.reactivex.rxjava3.core.ObservableSource;
+import io.reactivex.rxjava3.core.Observer;
+import io.reactivex.rxjava3.disposables.Disposable;
+import io.reactivex.rxjava3.exceptions.CompositeException;
+import io.reactivex.rxjava3.exceptions.Exceptions;
+import io.reactivex.rxjava3.functions.Predicate;
+import io.reactivex.rxjava3.internal.disposables.SequentialDisposable;
+import java.util.concurrent.atomic.AtomicInteger;
+
+/* JADX INFO: loaded from: classes6.dex */
+public final class ObservableRetryPredicate<T> extends AbstractObservableWithUpstream {
+    public final long count;
+    public final Predicate predicate;
+
+    @Override // io.reactivex.rxjava3.core.Observable
+    public void subscribeActual(Observer observer) {
+        SequentialDisposable sequentialDisposable = new SequentialDisposable();
+        observer.onSubscribe(sequentialDisposable);
+        new RepeatObserver(observer, this.count, this.predicate, sequentialDisposable, this.source).subscribeNext();
+    }
+
+    public static final class RepeatObserver<T> extends AtomicInteger implements Observer<T> {
+        private static final long serialVersionUID = -7098360935104053232L;
+        final Observer<? super T> downstream;
+        final Predicate<? super Throwable> predicate;
+        long remaining;
+        final ObservableSource<? extends T> source;
+        final SequentialDisposable upstream;
+
+        public RepeatObserver(Observer observer, long j, Predicate predicate, SequentialDisposable sequentialDisposable, ObservableSource observableSource) {
+            this.downstream = observer;
+            this.upstream = sequentialDisposable;
+            this.source = observableSource;
+            this.predicate = predicate;
+            this.remaining = j;
+        }
+
+        @Override // io.reactivex.rxjava3.core.Observer
+        public void onSubscribe(Disposable disposable) {
+            this.upstream.replace(disposable);
+        }
+
+        @Override // io.reactivex.rxjava3.core.Observer
+        public void onNext(Object obj) {
+            this.downstream.onNext(obj);
+        }
+
+        @Override // io.reactivex.rxjava3.core.Observer
+        public void onError(Throwable th) {
+            long j = this.remaining;
+            if (j != Long.MAX_VALUE) {
+                this.remaining = j - 1;
+            }
+            if (j == 0) {
+                this.downstream.onError(th);
+                return;
+            }
+            try {
+                if (!this.predicate.test(th)) {
+                    this.downstream.onError(th);
+                } else {
+                    subscribeNext();
+                }
+            } catch (Throwable th2) {
+                Exceptions.throwIfFatal(th2);
+                this.downstream.onError(new CompositeException(th, th2));
+            }
+        }
+
+        @Override // io.reactivex.rxjava3.core.Observer
+        public void onComplete() {
+            this.downstream.onComplete();
+        }
+
+        public void subscribeNext() {
+            if (getAndIncrement() == 0) {
+                int iAddAndGet = 1;
+                while (!this.upstream.isDisposed()) {
+                    this.source.subscribe(this);
+                    iAddAndGet = addAndGet(-iAddAndGet);
+                    if (iAddAndGet == 0) {
+                        return;
+                    }
+                }
+            }
+        }
+    }
+}

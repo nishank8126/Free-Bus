@@ -1,0 +1,28 @@
+package com.google.crypto.tink;
+
+import com.google.crypto.tink.annotations.Alpha;
+import com.google.errorprone.annotations.CheckReturnValue;
+import com.google.errorprone.annotations.Immutable;
+import java.security.GeneralSecurityException;
+
+/* JADX INFO: loaded from: classes5.dex */
+@Immutable
+@CheckReturnValue
+@Alpha
+public final class SecretKeyAccess {
+    public static final SecretKeyAccess INSTANCE = new SecretKeyAccess();
+
+    private SecretKeyAccess() {
+    }
+
+    public static SecretKeyAccess instance() {
+        return INSTANCE;
+    }
+
+    public static SecretKeyAccess requireAccess(SecretKeyAccess secretKeyAccess) throws GeneralSecurityException {
+        if (secretKeyAccess != null) {
+            return secretKeyAccess;
+        }
+        throw new GeneralSecurityException("SecretKeyAccess is required");
+    }
+}

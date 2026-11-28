@@ -1,0 +1,76 @@
+.class public abstract Lorg/transhelp/bykerr/databinding/CommonNoInternetLayoutBinding;
+.super Landroidx/databinding/ViewDataBinding;
+.source "CommonNoInternetLayoutBinding.java"
+
+
+# instance fields
+.field public final btnOk:Lcom/google/android/material/button/MaterialButton;
+
+.field public final btnRetry:Lcom/google/android/material/button/MaterialButton;
+
+.field public final ivWifi:Landroidx/appcompat/widget/AppCompatImageView;
+
+.field public final llMain:Landroid/widget/LinearLayout;
+
+.field public final tvDescription:Lcom/google/android/material/textview/MaterialTextView;
+
+.field public final tvTitle:Lcom/google/android/material/textview/MaterialTextView;
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/Object;Landroid/view/View;ILcom/google/android/material/button/MaterialButton;Lcom/google/android/material/button/MaterialButton;Landroidx/appcompat/widget/AppCompatImageView;Landroid/widget/LinearLayout;Lcom/google/android/material/textview/MaterialTextView;Lcom/google/android/material/textview/MaterialTextView;)V
+    .locals 0
+
+    .line 42
+    invoke-direct {p0, p1, p2, p3}, Landroidx/databinding/ViewDataBinding;-><init>(Ljava/lang/Object;Landroid/view/View;I)V
+
+    .line 43
+    iput-object p4, p0, Lorg/transhelp/bykerr/databinding/CommonNoInternetLayoutBinding;->btnOk:Lcom/google/android/material/button/MaterialButton;
+
+    .line 44
+    iput-object p5, p0, Lorg/transhelp/bykerr/databinding/CommonNoInternetLayoutBinding;->btnRetry:Lcom/google/android/material/button/MaterialButton;
+
+    .line 45
+    iput-object p6, p0, Lorg/transhelp/bykerr/databinding/CommonNoInternetLayoutBinding;->ivWifi:Landroidx/appcompat/widget/AppCompatImageView;
+
+    .line 46
+    iput-object p7, p0, Lorg/transhelp/bykerr/databinding/CommonNoInternetLayoutBinding;->llMain:Landroid/widget/LinearLayout;
+
+    .line 47
+    iput-object p8, p0, Lorg/transhelp/bykerr/databinding/CommonNoInternetLayoutBinding;->tvDescription:Lcom/google/android/material/textview/MaterialTextView;
+
+    .line 48
+    iput-object p9, p0, Lorg/transhelp/bykerr/databinding/CommonNoInternetLayoutBinding;->tvTitle:Lcom/google/android/material/textview/MaterialTextView;
+
+    return-void
+.end method
+
+.method public static bind(Landroid/view/View;)Lorg/transhelp/bykerr/databinding/CommonNoInternetLayoutBinding;
+    .locals 1
+
+    .line 91
+    invoke-static {}, Landroidx/databinding/DataBindingUtil;->getDefaultComponent()Landroidx/databinding/DataBindingComponent;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lorg/transhelp/bykerr/databinding/CommonNoInternetLayoutBinding;->bind(Landroid/view/View;Ljava/lang/Object;)Lorg/transhelp/bykerr/databinding/CommonNoInternetLayoutBinding;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static bind(Landroid/view/View;Ljava/lang/Object;)Lorg/transhelp/bykerr/databinding/CommonNoInternetLayoutBinding;
+    .locals 1
+
+    const v0, 0x7f0d0090
+
+    .line 103
+    invoke-static {p1, p0, v0}, Landroidx/databinding/ViewDataBinding;->bind(Ljava/lang/Object;Landroid/view/View;I)Landroidx/databinding/ViewDataBinding;
+
+    move-result-object p0
+
+    check-cast p0, Lorg/transhelp/bykerr/databinding/CommonNoInternetLayoutBinding;
+
+    return-object p0
+.end method

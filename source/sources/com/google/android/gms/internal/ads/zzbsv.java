@@ -1,0 +1,18 @@
+package com.google.android.gms.internal.ads;
+
+import com.google.android.gms.ads.nativead.NativeAd;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads-lite@@23.5.0 */
+/* JADX INFO: loaded from: classes4.dex */
+public final class zzbsv extends zzbhl {
+    private final NativeAd.OnNativeAdLoadedListener zza;
+
+    public zzbsv(NativeAd.OnNativeAdLoadedListener onNativeAdLoadedListener) {
+        this.zza = onNativeAdLoadedListener;
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzbhm
+    public final void zze(zzbhv zzbhvVar) {
+        this.zza.onNativeAdLoaded(new zzbsp(zzbhvVar));
+    }
+}

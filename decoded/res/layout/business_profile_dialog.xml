@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:layout_gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_48" android:layout_marginRight="@dimen/dp_48" android:layout_marginHorizontal="@dimen/dp_48" app:cardBackgroundColor="@android:color/white" app:cardCornerRadius="@dimen/dp_16" app:cardElevation="@dimen/dp_8" app:contentPadding="@dimen/dp_16"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@id/ivBusinessIcon" android:layout_width="@dimen/dp_24" android:layout_height="@dimen/dp_24" android:src="@drawable/business_account" android:contentDescription="" />
+            <TextView android:textSize="@dimen/sp_16" android:textStyle="bold" android:textColor="@color/darkBlue" android:id="@id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_16" android:layout_marginRight="@dimen/dp_16" android:text="@string/business_profile" android:fontFamily="@font/mazzard_m_semibold" android:layout_marginHorizontal="@dimen/dp_16" />
+        </LinearLayout>
+        <View android:layout_width="fill_parent" android:layout_height="@dimen/dp_16" />
+        <View android:background="@color/dividerColor" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+        <View android:layout_width="fill_parent" android:layout_height="@dimen/dp_16" />
+        <TextView android:textSize="@dimen/sp_14" android:textColor="@color/colorGrey61" android:id="@id/tvDescription" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/a_business_profile_is_linked_to_your_personal_account_and_is_used_only_for_work_related_bookings" android:lineSpacingExtra="@dimen/dp_4" android:fontFamily="@font/mazzard_m_regular" />
+        <View android:layout_width="fill_parent" android:layout_height="@dimen/dp_16" />
+        <TextView android:textSize="@dimen/sp_14" android:textColor="@color/darkBlue" android:id="@id/tvIdealForTitle" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Ideal for" android:fontFamily="@font/mazzard_m_medium" />
+        <View android:layout_width="fill_parent" android:layout_height="@dimen/dp_4" />
+        <TextView android:textSize="@dimen/sp_14" android:textColor="@color/colorGrey61" android:id="@id/tvIdealForDescription" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/a_business_profile_is_ideal_for_employees_who_use_a_business_email_and_for_those_whose_company_is_affiliated_with_tummoc_under_the_carbon_savings_initiative" android:lineSpacingExtra="@dimen/dp_4" android:fontFamily="@font/mazzard_m_regular" />
+        <View android:layout_width="fill_parent" android:layout_height="@dimen/dp_16" />
+        <com.google.android.material.button.MaterialButton android:textSize="@dimen/sp_16" android:textColor="@android:color/white" android:id="@id/btnContinue" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="@string/yes_continue" android:insetTop="@dimen/dp_0" android:insetBottom="@dimen/dp_0" android:textAllCaps="false" android:fontFamily="@font/mazzard_m_semibold" android:backgroundTint="@color/lightBlue" android:letterSpacing="0.0" app:cornerRadius="@dimen/dp_8" />
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

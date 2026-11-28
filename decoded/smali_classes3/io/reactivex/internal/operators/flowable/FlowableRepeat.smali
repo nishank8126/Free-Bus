@@ -1,0 +1,69 @@
+.class public final Lio/reactivex/internal/operators/flowable/FlowableRepeat;
+.super Lio/reactivex/internal/operators/flowable/AbstractFlowableWithUpstream;
+.source "FlowableRepeat.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lio/reactivex/internal/operators/flowable/FlowableRepeat$RepeatSubscriber;
+    }
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<T:",
+        "Ljava/lang/Object;",
+        ">",
+        "Lio/reactivex/internal/operators/flowable/AbstractFlowableWithUpstream;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final count:J
+
+
+# virtual methods
+.method public subscribeActual(Lorg/reactivestreams/Subscriber;)V
+    .locals 7
+
+    .line 32
+    new-instance v4, Lio/reactivex/internal/subscriptions/SubscriptionArbiter;
+
+    const/4 v0, 0x0
+
+    invoke-direct {v4, v0}, Lio/reactivex/internal/subscriptions/SubscriptionArbiter;-><init>(Z)V
+
+    .line 33
+    invoke-interface {p1, v4}, Lorg/reactivestreams/Subscriber;->onSubscribe(Lorg/reactivestreams/Subscription;)V
+
+    .line 35
+    new-instance v0, Lio/reactivex/internal/operators/flowable/FlowableRepeat$RepeatSubscriber;
+
+    iget-wide v1, p0, Lio/reactivex/internal/operators/flowable/FlowableRepeat;->count:J
+
+    const-wide v5, 0x7fffffffffffffffL
+
+    cmp-long v3, v1, v5
+
+    if-eqz v3, :cond_0
+
+    const-wide/16 v5, 0x1
+
+    sub-long v5, v1, v5
+
+    :cond_0
+    move-wide v2, v5
+
+    iget-object v5, p0, Lio/reactivex/internal/operators/flowable/AbstractFlowableWithUpstream;->source:Lio/reactivex/Flowable;
+
+    move-object v1, p1
+
+    invoke-direct/range {v0 .. v5}, Lio/reactivex/internal/operators/flowable/FlowableRepeat$RepeatSubscriber;-><init>(Lorg/reactivestreams/Subscriber;JLio/reactivex/internal/subscriptions/SubscriptionArbiter;Lorg/reactivestreams/Publisher;)V
+
+    .line 36
+    invoke-virtual {v0}, Lio/reactivex/internal/operators/flowable/FlowableRepeat$RepeatSubscriber;->subscribeNext()V
+
+    return-void
+.end method

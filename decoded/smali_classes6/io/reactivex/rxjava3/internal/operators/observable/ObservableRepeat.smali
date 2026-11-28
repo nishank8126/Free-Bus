@@ -1,0 +1,67 @@
+.class public final Lio/reactivex/rxjava3/internal/operators/observable/ObservableRepeat;
+.super Lio/reactivex/rxjava3/internal/operators/observable/AbstractObservableWithUpstream;
+.source "ObservableRepeat.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lio/reactivex/rxjava3/internal/operators/observable/ObservableRepeat$RepeatObserver;
+    }
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<T:",
+        "Ljava/lang/Object;",
+        ">",
+        "Lio/reactivex/rxjava3/internal/operators/observable/AbstractObservableWithUpstream;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final count:J
+
+
+# virtual methods
+.method public subscribeActual(Lio/reactivex/rxjava3/core/Observer;)V
+    .locals 7
+
+    .line 31
+    new-instance v4, Lio/reactivex/rxjava3/internal/disposables/SequentialDisposable;
+
+    invoke-direct {v4}, Lio/reactivex/rxjava3/internal/disposables/SequentialDisposable;-><init>()V
+
+    .line 32
+    invoke-interface {p1, v4}, Lio/reactivex/rxjava3/core/Observer;->onSubscribe(Lio/reactivex/rxjava3/disposables/Disposable;)V
+
+    .line 34
+    new-instance v0, Lio/reactivex/rxjava3/internal/operators/observable/ObservableRepeat$RepeatObserver;
+
+    iget-wide v1, p0, Lio/reactivex/rxjava3/internal/operators/observable/ObservableRepeat;->count:J
+
+    const-wide v5, 0x7fffffffffffffffL
+
+    cmp-long v3, v1, v5
+
+    if-eqz v3, :cond_0
+
+    const-wide/16 v5, 0x1
+
+    sub-long v5, v1, v5
+
+    :cond_0
+    move-wide v2, v5
+
+    iget-object v5, p0, Lio/reactivex/rxjava3/internal/operators/observable/AbstractObservableWithUpstream;->source:Lio/reactivex/rxjava3/core/ObservableSource;
+
+    move-object v1, p1
+
+    invoke-direct/range {v0 .. v5}, Lio/reactivex/rxjava3/internal/operators/observable/ObservableRepeat$RepeatObserver;-><init>(Lio/reactivex/rxjava3/core/Observer;JLio/reactivex/rxjava3/internal/disposables/SequentialDisposable;Lio/reactivex/rxjava3/core/ObservableSource;)V
+
+    .line 35
+    invoke-virtual {v0}, Lio/reactivex/rxjava3/internal/operators/observable/ObservableRepeat$RepeatObserver;->subscribeNext()V
+
+    return-void
+.end method

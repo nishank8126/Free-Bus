@@ -1,0 +1,49 @@
+.class public final Lcom/google/firebase/remoteconfig/FirebaseRemoteConfigKtxRegistrar;
+.super Ljava/lang/Object;
+.source "RemoteConfig.kt"
+
+# interfaces
+.implements Lcom/google/firebase/components/ComponentRegistrar;
+
+
+# annotations
+.annotation build Landroidx/annotation/Keep;
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    .line 77
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public getComponents()Ljava/util/List;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Lcom/google/firebase/components/Component<",
+            "*>;>;"
+        }
+    .end annotation
+
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    .line 79
+    invoke-static {}, Lkotlin/collections/CollectionsKt__CollectionsKt;->emptyList()Ljava/util/List;
+
+    move-result-object v0
+
+    return-object v0
+.end method

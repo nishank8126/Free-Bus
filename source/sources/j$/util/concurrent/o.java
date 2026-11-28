@@ -1,0 +1,11 @@
+package j$.util.concurrent;
+
+/* JADX INFO: loaded from: classes2.dex */
+public final class o {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public int f512a;
+    public int b;
+    public l[] c;
+    public o d;
+}

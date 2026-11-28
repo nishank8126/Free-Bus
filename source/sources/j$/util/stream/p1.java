@@ -1,0 +1,51 @@
+package j$.util.stream;
+
+import j$.util.function.Consumer$CC;
+import java.util.function.Consumer;
+
+/* JADX INFO: loaded from: classes2.dex */
+public abstract class p1 implements i5 {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public boolean f598a;
+    public boolean b;
+
+    @Override // j$.util.stream.i5
+    public /* synthetic */ void accept(double d) {
+        s3.D();
+        throw null;
+    }
+
+    @Override // j$.util.stream.i5
+    public /* synthetic */ void accept(int i) {
+        s3.K();
+        throw null;
+    }
+
+    @Override // j$.util.stream.i5, java.util.function.LongConsumer
+    public /* synthetic */ void accept(long j) {
+        s3.L();
+        throw null;
+    }
+
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        return Consumer$CC.$default$andThen(this, consumer);
+    }
+
+    @Override // j$.util.stream.i5
+    public final /* synthetic */ void c(long j) {
+    }
+
+    @Override // j$.util.stream.i5
+    public final /* synthetic */ void end() {
+    }
+
+    public p1(q1 q1Var) {
+        this.b = !q1Var.b;
+    }
+
+    @Override // j$.util.stream.i5
+    public final boolean e() {
+        return this.f598a;
+    }
+}

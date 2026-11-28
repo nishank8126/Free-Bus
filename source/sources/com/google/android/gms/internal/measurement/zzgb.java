@@ -1,0 +1,12 @@
+package com.google.android.gms.internal.measurement;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-measurement-impl@@21.5.1 */
+/* JADX INFO: loaded from: classes4.dex */
+public final class zzgb extends Exception {
+    public zzgb() {
+    }
+
+    public zzgb(String str) {
+        super(str);
+    }
+}

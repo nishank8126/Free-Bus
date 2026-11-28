@@ -1,0 +1,16 @@
+package com.google.android.gms.internal.ads;
+
+import android.content.Context;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-ads@@23.5.0 */
+/* JADX INFO: loaded from: classes4.dex */
+public final class zzdgj implements zzhfx {
+    public static zzdfj zza(zzcrp zzcrpVar, Context context, zzcfk zzcfkVar, zzddp zzddpVar, zzdgv zzdgvVar, zzcsl zzcslVar, zzfqa zzfqaVar, zzcwz zzcwzVar, zzcad zzcadVar) {
+        return new zzdfj(zzcrpVar, context, zzcfkVar, zzddpVar, zzdgvVar, zzcslVar, zzfqaVar, zzcwzVar, zzcadVar);
+    }
+
+    @Override // com.google.android.gms.internal.ads.zzhgp, com.google.android.gms.internal.ads.zzhgo
+    public final /* bridge */ /* synthetic */ Object zzb() {
+        throw null;
+    }
+}

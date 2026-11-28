@@ -1,0 +1,57 @@
+.class public Lcom/google/android/gms/internal/firebase-auth-api/zzgb;
+.super Lcom/google/android/gms/internal/firebase-auth-api/zzda;
+.source "com.google.firebase:firebase-auth@@22.3.1"
+
+
+# instance fields
+.field private final zza:Lcom/google/android/gms/internal/firebase-auth-api/zzge;
+
+
+# direct methods
+.method private constructor <init>(Lcom/google/android/gms/internal/firebase-auth-api/zzge;)V
+    .locals 0
+
+    .line 4
+    invoke-direct {p0}, Lcom/google/android/gms/internal/firebase-auth-api/zzda;-><init>()V
+
+    .line 5
+    iput-object p1, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzgb;->zza:Lcom/google/android/gms/internal/firebase-auth-api/zzge;
+
+    return-void
+.end method
+
+.method public static zza(Lcom/google/android/gms/internal/firebase-auth-api/zzge;)Lcom/google/android/gms/internal/firebase-auth-api/zzgb;
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/GeneralSecurityException;
+        }
+    .end annotation
+
+    .line 1
+    new-instance v0, Lcom/google/android/gms/internal/firebase-auth-api/zzgb;
+
+    invoke-direct {v0, p0}, Lcom/google/android/gms/internal/firebase-auth-api/zzgb;-><init>(Lcom/google/android/gms/internal/firebase-auth-api/zzge;)V
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public final zza()Ljava/lang/Integer;
+    .locals 1
+
+    .line 0
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public final zzb()Lcom/google/android/gms/internal/firebase-auth-api/zzge;
+    .locals 1
+
+    .line 2
+    iget-object v0, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzgb;->zza:Lcom/google/android/gms/internal/firebase-auth-api/zzge;
+
+    return-object v0
+.end method

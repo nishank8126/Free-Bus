@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/constraintLayoutForRectangleLayout"
+    android:background="@drawable/grey_outlined_rect"
+    android:padding="@dimen/dp_12"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/dp_8"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent">
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivRectangleBox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_christmas"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <androidx.appcompat.widget.AppCompatTextView
+        android:textSize="@dimen/sp_12"
+        android:textColor="@color/darkBlue"
+        android:id="@+id/tvRectangleBoxHeading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_12"
+        android:maxLines="1"
+        android:fontFamily="@font/mazzard_m_medium"
+        app:layout_constraintEnd_toEndOf="@+id/ivRectangleBox"
+        app:layout_constraintStart_toStartOf="@+id/ivRectangleBox"
+        app:layout_constraintTop_toBottomOf="@+id/ivRectangleBox"/>
+    <androidx.appcompat.widget.AppCompatTextView
+        android:textSize="@dimen/sp_10"
+        android:textColor="@color/darkBlue"
+        android:id="@+id/tvRectangleBoxTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_8"
+        android:fontFamily="@font/mazzard_m_medium"
+        app:layout_constraintEnd_toEndOf="@+id/tvRectangleBoxHeading"
+        app:layout_constraintStart_toStartOf="@+id/tvRectangleBoxHeading"
+        app:layout_constraintTop_toBottomOf="@+id/tvRectangleBoxHeading"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

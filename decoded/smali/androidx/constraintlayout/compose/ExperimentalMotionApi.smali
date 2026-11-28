@@ -1,0 +1,21 @@
+.class public interface abstract annotation Landroidx/constraintlayout/compose/ExperimentalMotionApi;
+.super Ljava/lang/Object;
+.source "ExperimentalMotionApi.kt"
+
+# interfaces
+.implements Ljava/lang/annotation/Annotation;
+
+
+# annotations
+.annotation runtime Ljava/lang/annotation/Retention;
+    value = .enum Ljava/lang/annotation/RetentionPolicy;->CLASS:Ljava/lang/annotation/RetentionPolicy;
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+.end annotation
+
+.annotation build Lkotlin/RequiresOptIn;
+.end annotation
+
+.annotation runtime Lkotlin/annotation/Retention;
+.end annotation

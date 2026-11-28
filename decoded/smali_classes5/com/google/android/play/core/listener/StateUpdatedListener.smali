@@ -1,0 +1,19 @@
+.class public interface abstract Lcom/google/android/play/core/listener/StateUpdatedListener;
+.super Ljava/lang/Object;
+.source "com.google.android.play:core-common@@2.0.4"
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<StateT:",
+        "Ljava/lang/Object;",
+        ">",
+        "Ljava/lang/Object;"
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract onStateUpdate(Ljava/lang/Object;)V
+.end method

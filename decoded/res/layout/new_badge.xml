@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.AppCompatTextView android:textColor="@color/colorWhite" android:id="@id/tvAllInOneTicketNewLabel" android:text="@string/str_new" android:layout_marginStart="@dimen/dimen_8dp" android:layout_marginEnd="@dimen/dp_0" android:elevation="@dimen/dimen_0dp" android:backgroundTint="@color/color_orange" style="@style/NewFeatureLabelStyle"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

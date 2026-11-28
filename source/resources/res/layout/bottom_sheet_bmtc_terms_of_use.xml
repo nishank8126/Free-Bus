@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/bottom_sheet_bmtc_terms_of_use_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:tag="binding_1"
+        android:background="@drawable/bg_solid_white_rounded_top_only"
+        android:paddingLeft="@dimen/dp_16"
+        android:paddingTop="@dimen/dp_24"
+        android:paddingRight="@dimen/dp_16"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingHorizontal="@dimen/dp_16">
+        <androidx.appcompat.widget.AppCompatTextView
+            android:textSize="@dimen/sp_18"
+            android:textColor="@color/darkBlue"
+            android:id="@+id/tvTermsAndCond"
+            android:padding="@dimen/dp_8"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/terms_and_conditions"
+            android:fontFamily="@font/mazzard_m_medium"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTermsOfUse"
+            android:visibility="visible"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_8"
+            android:layout_marginBottom="@dimen/dp_32"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvTermsAndCond"/>
+        <include
+            android:id="@+id/layoutNoInternet"
+            android:visibility="gone"
+            layout="@layout/layout_no_internet"/>
+        <include
+            android:id="@+id/layoutNoData"
+            android:visibility="gone"
+            layout="@layout/layout_no_data"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

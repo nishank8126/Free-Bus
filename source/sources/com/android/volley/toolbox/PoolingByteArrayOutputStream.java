@@ -1,0 +1,49 @@
+package com.android.volley.toolbox;
+
+import com.google.android.gms.fido.fido2.api.common.UserVerificationMethods;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+
+/* JADX INFO: loaded from: classes3.dex */
+public class PoolingByteArrayOutputStream extends ByteArrayOutputStream {
+    public final ByteArrayPool mPool;
+
+    public PoolingByteArrayOutputStream(ByteArrayPool byteArrayPool, int i) {
+        this.mPool = byteArrayPool;
+        ((ByteArrayOutputStream) this).buf = byteArrayPool.getBuf(Math.max(i, UserVerificationMethods.USER_VERIFY_HANDPRINT));
+    }
+
+    @Override // java.io.ByteArrayOutputStream, java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+    public void close() throws IOException {
+        this.mPool.returnBuf(((ByteArrayOutputStream) this).buf);
+        ((ByteArrayOutputStream) this).buf = null;
+        super.close();
+    }
+
+    public void finalize() {
+        this.mPool.returnBuf(((ByteArrayOutputStream) this).buf);
+    }
+
+    public final void expand(int i) {
+        int i2 = ((ByteArrayOutputStream) this).count;
+        if (i2 + i <= ((ByteArrayOutputStream) this).buf.length) {
+            return;
+        }
+        byte[] buf = this.mPool.getBuf((i2 + i) * 2);
+        System.arraycopy(((ByteArrayOutputStream) this).buf, 0, buf, 0, ((ByteArrayOutputStream) this).count);
+        this.mPool.returnBuf(((ByteArrayOutputStream) this).buf);
+        ((ByteArrayOutputStream) this).buf = buf;
+    }
+
+    @Override // java.io.ByteArrayOutputStream, java.io.OutputStream
+    public synchronized void write(byte[] bArr, int i, int i2) {
+        expand(i2);
+        super.write(bArr, i, i2);
+    }
+
+    @Override // java.io.ByteArrayOutputStream, java.io.OutputStream
+    public synchronized void write(int i) {
+        expand(1);
+        super.write(i);
+    }
+}

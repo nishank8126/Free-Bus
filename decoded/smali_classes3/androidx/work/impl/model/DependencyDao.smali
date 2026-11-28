@@ -1,0 +1,25 @@
+.class public interface abstract Landroidx/work/impl/model/DependencyDao;
+.super Ljava/lang/Object;
+.source "DependencyDao.kt"
+
+
+# annotations
+.annotation build Landroidx/room/Dao;
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+.end annotation
+
+
+# virtual methods
+.method public abstract getDependentWorkIds(Ljava/lang/String;)Ljava/util/List;
+.end method
+
+.method public abstract hasCompletedAllPrerequisites(Ljava/lang/String;)Z
+.end method
+
+.method public abstract hasDependents(Ljava/lang/String;)Z
+.end method
+
+.method public abstract insertDependency(Landroidx/work/impl/model/Dependency;)V
+.end method

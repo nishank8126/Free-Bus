@@ -1,0 +1,54 @@
+.class public final Lorg/transhelp/bykerr/uiRevamp/ui/fragments/coutryPicker/CountryPickerDialog$Companion;
+.super Ljava/lang/Object;
+.source "CountryPickerDialog.kt"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lorg/transhelp/bykerr/uiRevamp/ui/fragments/coutryPicker/CountryPickerDialog;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "Companion"
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+.end annotation
+
+
+# direct methods
+.method private constructor <init>()V
+    .locals 0
+
+    .line 119
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+    .locals 0
+
+    .line 0
+    invoke-direct {p0}, Lorg/transhelp/bykerr/uiRevamp/ui/fragments/coutryPicker/CountryPickerDialog$Companion;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final newInstance(Lkotlin/jvm/functions/Function1;)Lorg/transhelp/bykerr/uiRevamp/ui/fragments/coutryPicker/CountryPickerDialog;
+    .locals 1
+
+    const-string v0, "onCountrySelected"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 121
+    new-instance v0, Lorg/transhelp/bykerr/uiRevamp/ui/fragments/coutryPicker/CountryPickerDialog;
+
+    invoke-direct {v0, p1}, Lorg/transhelp/bykerr/uiRevamp/ui/fragments/coutryPicker/CountryPickerDialog;-><init>(Lkotlin/jvm/functions/Function1;)V
+
+    return-object v0
+.end method

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:paddingLeft="@dimen/dp_14" android:paddingTop="@dimen/dp_14" android:paddingRight="@dimen/dp_14" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/dp_14"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.card.MaterialCardView android:id="@id/cv_image" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cardCornerRadius="@dimen/dimen_8dp">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/bannerImage" android:layout_width="fill_parent" android:layout_height="wrap_content" android:scaleType="fitCenter" />
+    </com.google.android.material.card.MaterialCardView>
+</FrameLayout>
